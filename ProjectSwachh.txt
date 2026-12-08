@@ -1,0 +1,4612 @@
+Below is the complete, self-contained PROJECT SWACHH – Waste Management &
+Sustainability website tailored for Jabalpur, Madhya Pradesh, ready for GitHub
+Pages deployment with no backend, no paid APIs, and zero external library
+failures.
+
+Project File Structure
+
+project-swachh/
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+
+1. index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Project Swachh - Smart Waste Management & Sustainability initiative for Jabalpur, Madhya Pradesh. A Cleaner Jabalpur, A Greener Tomorrow." />
+  <title>PROJECT SWACHH – Waste Management & Sustainability | Jabalpur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="Project Swachh Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="currentColor" fill-opacity="0.14"/>
+            <path d="M26 10C18.5 10 12 14.5 10 23C15.5 23 21.5 20.5 24.5 15.5C22.5 19.5 17 22 12 22.5C13.5 25.5 16.5 27 20 27C25.5 27 28 21.5 26 10Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>PROJECT SWACHH</strong>
+          <small data-i18n="brandCity">Jabalpur, MP</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="#home" class="nav-link active" data-i18n="navHome">Home</a>
+        <a href="#dashboard" class="nav-link" data-i18n="navDashboard">Dashboard</a>
+        <a href="#classification" class="nav-link" data-i18n="navClassification">Waste Guide</a>
+        <a href="#map-section" class="nav-link" data-i18n="navMap">Hotspot Map</a>
+        <a href="#report" class="nav-link" data-i18n="navReport">Report</a>
+        <a href="#schedule" class="nav-link" data-i18n="navSchedule">Schedule</a>
+        <a href="#rewards" class="nav-link" data-i18n="navRewards">Rewards</a>
+        <a href="#about" class="nav-link" data-i18n="navAbout">About</a>
+        <a href="#contact" class="nav-link" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Global Search Trigger -->
+        <button type="button" class="icon-btn" id="open-search-btn" aria-label="Search site" title="Search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </button>
+
+        <!-- Language Toggle -->
+        <button type="button" class="lang-toggle" id="lang-toggle-btn" aria-label="Toggle Language">
+          <span class="lang-badge" id="lang-label">EN / हिं</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#home" class="mobile-nav-link" data-i18n="navHome">Home</a>
+      <a href="#dashboard" class="mobile-nav-link" data-i18n="navDashboard">Dashboard</a>
+      <a href="#classification" class="mobile-nav-link" data-i18n="navClassification">Waste Guide</a>
+      <a href="#map-section" class="mobile-nav-link" data-i18n="navMap">Hotspot Map</a>
+      <a href="#report" class="mobile-nav-link" data-i18n="navReport">Report</a>
+      <a href="#schedule" class="mobile-nav-link" data-i18n="navSchedule">Schedule</a>
+      <a href="#rewards" class="mobile-nav-link" data-i18n="navRewards">Rewards</a>
+      <a href="#about" class="mobile-nav-link" data-i18n="navAbout">About</a>
+      <a href="#contact" class="mobile-nav-link" data-i18n="navContact">Contact</a>
+    </div>
+  </header>
+
+  <!-- Global Search Modal -->
+  <div class="search-modal" id="search-modal" aria-hidden="true" role="dialog" aria-labelledby="search-modal-title">
+    <div class="search-modal-backdrop" id="search-backdrop"></div>
+    <div class="search-modal-panel">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="search"
+          id="global-search-input"
+          placeholder="Search Jabalpur areas, waste types (battery, plastic), schedules, or complaint IDs..."
+          data-i18n-placeholder="searchPlaceholder"
+          autocomplete="off"
+        />
+        <button type="button" class="close-search-btn" id="close-search-btn" aria-label="Close search">&times;</button>
+      </div>
+      <div class="search-modal-hint" id="search-modal-title" data-i18n="searchHint">
+        Try searching: "Vijay Nagar", "E-Waste", "Wet Waste", "Russel Chowk", or "SWC"
+      </div>
+      <div class="search-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HOME SECTION -->
+    <section id="home" class="hero-section">
+      <div class="hero-bg-shapes" aria-hidden="true">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="pill-badge">
+            <span class="pulse-dot"></span>
+            <span data-i18n="heroBadge">Smart Waste Initiative • Jabalpur, Madhya Pradesh</span>
+          </span>
+          <h1>
+            <span data-i18n="heroTitlePrefix">PROJECT SWACHH</span><br />
+            <span class="text-gradient" data-i18n="heroTagline">"A Cleaner Jabalpur, A Greener Tomorrow."</span>
+          </h1>
+          <p class="hero-description" data-i18n="heroDesc">
+            Empowering Jabalpur citizens with smart waste tracking, instant garbage reporting, scientific segregation guides, and gamified recycling rewards—building a zero-waste Sanskardhani along the Narmada.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#dashboard" class="btn btn-primary">
+              <span data-i18n="btnExploreDashboard">Explore Dashboard</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#report" class="btn btn-secondary">
+              <span data-i18n="btnReportGarbage">Report Garbage</span>
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-item">
+              <strong id="hero-resolved-rate">84%</strong>
+              <span data-i18n="heroStat1">Resolution Rate (Demo)</span>
+            </div>
+            <div class="highlight-item">
+              <strong>48.6 T</strong>
+              <span data-i18n="heroStat2">Waste Diverted (Demo)</span>
+            </div>
+            <div class="highlight-item">
+              <strong>12+</strong>
+              <span data-i18n="heroStat3">Jabalpur Zones Covered</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="eco-visual-card">
+            <div class="eco-card-header">
+              <span class="eco-chip" data-i18n="heroVisualChip">Live Civic Sustainability Hub</span>
+              <span class="eco-status" data-i18n="heroVisualActive">Active • Jabalpur</span>
+            </div>
+
+            <div class="eco-ring-wrapper">
+              <svg viewBox="0 0 180 180" class="eco-ring-svg" aria-hidden="true">
+                <circle cx="90" cy="90" r="74" class="ring-bg"></circle>
+                <circle cx="90" cy="90" r="74" class="ring-progress"></circle>
+              </svg>
+              <div class="eco-ring-center">
+                <span class="eco-percent" id="hero-recycle-pct">68%</span>
+                <small data-i18n="heroRecycleLabel">Recycling Target</small>
+              </div>
+            </div>
+
+            <div class="eco-mini-grid">
+              <div class="eco-mini-box">
+                <span class="mini-dot green"></span>
+                <div>
+                  <strong data-i18n="wetWasteShort">Wet Waste</strong>
+                  <small data-i18n="heroCompostNote">Composted into Bio-Manure</small>
+                </div>
+              </div>
+              <div class="eco-mini-box">
+                <span class="mini-dot blue"></span>
+                <div>
+                  <strong data-i18n="dryWasteShort">Dry Waste</strong>
+                  <small data-i18n="heroRecycleNote">Sent to MRF Recovery</small>
+                </div>
+              </div>
+              <div class="eco-mini-box">
+                <span class="mini-dot amber"></span>
+                <div>
+                  <strong data-i18n="eWasteShort">E-Waste</strong>
+                  <small data-i18n="heroSafeNote">Certified Safe Dismantling</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DASHBOARD SECTION -->
+    <section id="dashboard" class="section section-beige">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="dashTag">Analytics & Impact</span>
+          <h2 data-i18n="dashTitle">Jabalpur Waste Management Dashboard</h2>
+          <p data-i18n="dashSubtitle">Real-time simulation tracking citizen reports, waste collection tonnage, and recycling recovery across Jabalpur.</p>
+          <div class="demo-disclaimer">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16v-4M12 8h.01"></path>
+            </svg>
+            <span data-i18n="demoBanner">
+              Demonstration Data: Initial figures are simulated for project presentation. New citizen complaints submitted via the form update these metrics live via localStorage.
+            </span>
+          </div>
+        </div>
+
+        <!-- KPI Stat Cards -->
+        <div class="kpi-grid reveal">
+          <article class="kpi-card">
+            <div class="kpi-icon kpi-total">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label" data-i18n="kpiTotal">Total Complaints (Demo)</span>
+              <strong class="kpi-value" id="stat-total-complaints">0</strong>
+              <span class="kpi-trend positive" data-i18n="kpiUpdatesLive">Updates with new reports</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-icon kpi-resolved">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label" data-i18n="kpiResolved">Resolved Complaints (Demo)</span>
+              <strong class="kpi-value" id="stat-resolved-complaints">0</strong>
+              <span class="kpi-trend positive" id="stat-resolution-rate">84% cleared</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-icon kpi-pending">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label" data-i18n="kpiPending">Pending Complaints (Demo)</span>
+              <strong class="kpi-value" id="stat-pending-complaints">0</strong>
+              <span class="kpi-trend warning" data-i18n="kpiInQueue">Assigned to ward teams</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-icon kpi-waste">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                <polyline points="17 6 23 6 23 12"/>
+              </svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label" data-i18n="kpiCollected">Waste Collected (Demo)</span>
+              <strong class="kpi-value" id="stat-waste-collected">48,620 kg</strong>
+              <span class="kpi-trend positive" id="stat-recycling-pct">68.4% recycled/composted</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid reveal">
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3 data-i18n="chartWeeklyTitle">Weekly Waste Collected vs Recycled (kg)</h3>
+                <p class="card-sub" data-i18n="chartDemoSub">Demonstration data • Last 7 days in Jabalpur</p>
+              </div>
+              <span class="badge badge-green" data-i18n="badgeDemo">Demo Data</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="weeklyChart" height="260" aria-label="Weekly Waste Collected vs Recycled Chart"></canvas>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-dot collected"></i> <span data-i18n="legendCollected">Collected (kg)</span></span>
+              <span><i class="legend-dot recycled"></i> <span data-i18n="legendRecycled">Recycled / Composted (kg)</span></span>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3 data-i18n="chartMixTitle">Waste Stream Breakdown</h3>
+                <p class="card-sub" data-i18n="chartMixSub">Demonstration composition by category</p>
+              </div>
+              <span class="badge badge-beige" data-i18n="badgeUpdated">Live Sync</span>
+            </div>
+            <div class="doughnut-layout">
+              <div class="canvas-wrap doughnut-wrap">
+                <canvas id="mixChart" height="220" aria-label="Waste Stream Breakdown Chart"></canvas>
+              </div>
+              <div class="mix-legend" id="mix-legend"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recycling Progress & Recent Complaints -->
+        <div class="dashboard-bottom-grid reveal">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 data-i18n="recycleProgressTitle">Ward Recycling Progress (Demo)</h3>
+                <p class="card-sub" data-i18n="recycleProgressSub">Demonstration monthly targets across key Jabalpur zones</p>
+              </div>
+            </div>
+            <div class="progress-list" id="ward-progress-list">
+              <div class="progress-item">
+                <div class="progress-label"><span>Vijay Nagar & Scheme 54</span><strong>82%</strong></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 82%"></div></div>
+              </div>
+              <div class="progress-item">
+                <div class="progress-label"><span>Civil Lines & Napier Town</span><strong>76%</strong></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 76%"></div></div>
+              </div>
+              <div class="progress-item">
+                <div class="progress-label"><span>Sadar & Cantt Area</span><strong>71%</strong></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 71%"></div></div>
+              </div>
+              <div class="progress-item">
+                <div class="progress-label"><span>Madan Mahal & Gorakhpur</span><strong>64%</strong></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 64%"></div></div>
+              </div>
+              <div class="progress-item">
+                <div class="progress-label"><span>Adhartal & Ranjhi</span><strong>58%</strong></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 58%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 data-i18n="recentReportsTitle">Recent Citizen Reports</h3>
+                <p class="card-sub" data-i18n="recentReportsSub">Stored locally in browser • Click status to simulate resolution</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline" id="reset-demo-btn" data-i18n="btnResetDemo">Reset Demo</button>
+            </div>
+            <div class="complaints-feed" id="complaints-feed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WASTE CLASSIFICATION SECTION -->
+    <section id="classification" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="wasteTag">Source Segregation Guide</span>
+          <h2 data-i18n="wasteTitle">Waste Classification & Disposal Guide</h2>
+          <p data-i18n="wasteSubtitle">Properly separating waste at home keeps Jabalpur's streets clean and doubles recycling recovery.</p>
+        </div>
+
+        <!-- Quick Interactive Item Filter -->
+        <div class="waste-filter-bar reveal">
+          <input
+            type="text"
+            id="waste-guide-search"
+            class="waste-search-input"
+            placeholder="Type an item (e.g., banana peel, plastic bottle, battery, phone)..."
+            data-i18n-placeholder="wasteSearchPlaceholder"
+          />
+          <div class="filter-pills" role="tablist" aria-label="Waste category filter">
+            <button type="button" class="pill-btn active" data-waste-filter="all" data-i18n="filterAll">All</button>
+            <button type="button" class="pill-btn" data-waste-filter="wet" data-i18n="wetWasteShort">Wet Waste</button>
+            <button type="button" class="pill-btn" data-waste-filter="dry" data-i18n="dryWasteShort">Dry Waste</button>
+            <button type="button" class="pill-btn" data-waste-filter="hazardous" data-i18n="hazWasteShort">Hazardous</button>
+            <button type="button" class="pill-btn" data-waste-filter="ewaste" data-i18n="eWasteShort">E-Waste</button>
+          </div>
+        </div>
+
+        <div class="waste-grid reveal" id="waste-cards-grid">
+          <!-- Wet Waste -->
+          <article class="waste-card waste-wet" data-category="wet" data-keywords="wet organic food vegetable fruit peel leaves tea coffee leftovers garden compost green bin">
+            <div class="waste-card-top">
+              <span class="bin-badge bin-green" data-i18n="greenBin">Green Bin</span>
+              <span class="waste-icon" aria-hidden="true">🌿</span>
+            </div>
+            <h3 data-i18n="wetTitle">Wet / Biodegradable Waste</h3>
+            <p class="waste-desc" data-i18n="wetDesc">Kitchen and organic waste that decomposes naturally and can be turned into rich compost or biogas.</p>
+            <div class="waste-examples">
+              <strong data-i18n="examplesLabel">Examples:</strong>
+              <ul>
+                <li data-i18n="wetEx1">Fruit & vegetable peels, leftover cooked food</li>
+                <li data-i18n="wetEx2">Tea leaves, coffee grounds, eggshells</li>
+                <li data-i18n="wetEx3">Garden leaves, flowers, puja floral waste</li>
+              </ul>
+            </div>
+            <div class="waste-instruction">
+              <strong data-i18n="disposalLabel">Disposal Instructions:</strong>
+              <span data-i18n="wetInst">Drain excess liquid, avoid plastic liners if possible, and hand over to the green compartment of the morning collection van or compost at home.</span>
+            </div>
+          </article>
+
+          <!-- Dry Waste -->
+          <article class="waste-card waste-dry" data-category="dry" data-keywords="dry recyclable plastic bottle paper cardboard glass metal tin aluminum wrapper blue bin">
+            <div class="waste-card-top">
+              <span class="bin-badge bin-blue" data-i18n="blueBin">Blue Bin</span>
+              <span class="waste-icon" aria-hidden="true">♻️</span>
+            </div>
+            <h3 data-i18n="dryTitle">Dry / Recyclable Waste</h3>
+            <p class="waste-desc" data-i18n="dryDesc">Clean, non-biodegradable materials that can be sorted at Material Recovery Facilities (MRF) and recycled.</p>
+            <div class="waste-examples">
+              <strong data-i18n="examplesLabel">Examples:</strong>
+              <ul>
+                <li data-i18n="dryEx1">Plastic bottles, milk pouches, food containers</li>
+                <li data-i18n="dryEx2">Newspapers, cardboard boxes, office paper</li>
+                <li data-i18n="dryEx3">Glass jars, aluminum cans, clean metal tins</li>
+              </ul>
+            </div>
+            <div class="waste-instruction">
+              <strong data-i18n="disposalLabel">Disposal Instructions:</strong>
+              <span data-i18n="dryInst">Rinse and dry plastic/glass containers before placing them in the blue bin so they do not contaminate paper recyclables.</span>
+            </div>
+          </article>
+
+          <!-- Hazardous Waste -->
+          <article class="waste-card waste-hazardous" data-category="hazardous" data-keywords="hazardous sanitary biomedical mask syringe medicine expired paint chemical bulb aerosol red bin">
+            <div class="waste-card-top">
+              <span class="bin-badge bin-red" data-i18n="redBin">Red Bin</span>
+              <span class="waste-icon" aria-hidden="true">⚠️</span>
+            </div>
+            <h3 data-i18n="hazTitle">Domestic Hazardous Waste</h3>
+            <p class="waste-desc" data-i18n="hazDesc">Toxic, infectious, or flammable household items that harm sanitation workers and pollute soil or water.</p>
+            <div class="waste-examples">
+              <strong data-i18n="examplesLabel">Examples:</strong>
+              <ul>
+                <li data-i18n="hazEx1">Expired medicines, syringes, bandages, masks</li>
+                <li data-i18n="hazEx2">Sanitary napkins, diapers, razor blades</li>
+                <li data-i18n="hazEx3">Paint cans, pesticides, CFL bulbs, chemicals</li>
+              </ul>
+            </div>
+            <div class="waste-instruction">
+              <strong data-i18n="disposalLabel">Disposal Instructions:</strong>
+              <span data-i18n="hazInst">Wrap sanitary or sharp items securely in newspaper, mark clearly with a red cross, and deposit in the red/hazardous compartment.</span>
+            </div>
+          </article>
+
+          <!-- E-Waste -->
+          <article class="waste-card waste-ewaste" data-category="ewaste" data-keywords="ewaste electronic battery charger phone laptop cable headphone circuit board black bin">
+            <div class="waste-card-top">
+              <span class="bin-badge bin-dark" data-i18n="ewasteBin">Special E-Bin</span>
+              <span class="waste-icon" aria-hidden="true">🔋</span>
+            </div>
+            <h3 data-i18n="ewasteTitle">Electronic Waste (E-Waste)</h3>
+            <p class="waste-desc" data-i18n="ewasteDesc">Discarded electronics containing heavy metals (lead, mercury) alongside recoverable gold, copper, and lithium.</p>
+            <div class="waste-examples">
+              <strong data-i18n="examplesLabel">Examples:</strong>
+              <ul>
+                <li data-i18n="ewasteEx1">Old smartphones, laptops, keyboards, chargers</li>
+                <li data-i18n="ewasteEx2">AA/AAA & lithium batteries, power banks</li>
+                <li data-i18n="ewasteEx3">Damaged cables, headphones, LED drivers</li>
+              </ul>
+            </div>
+            <div class="waste-instruction">
+              <strong data-i18n="disposalLabel">Disposal Instructions:</strong>
+              <span data-i18n="ewasteInst">Never burn or dump in regular bins. Drop off at Jabalpur Smart City E-Waste kiosks or book Sunday E-Waste pickup.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GARBAGE HOTSPOT MAP SECTION -->
+    <section id="map-section" class="section section-beige">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="mapTag">Spatial Monitoring</span>
+          <h2 data-i18n="mapTitle">Jabalpur Garbage Hotspot Map (Simulated)</h2>
+          <p data-i18n="mapSubtitle">Interactive simulated map showing priority garbage hotspots, Narmada Ghat zones, and cleared locations across Jabalpur.</p>
+        </div>
+
+        <div class="map-controls reveal">
+          <div class="filter-pills" id="map-filter-pills">
+            <button type="button" class="pill-btn active" data-map-filter="all" data-i18n="mapFilterAll">All Hotspots</button>
+            <button type="button" class="pill-btn" data-map-filter="critical"><i class="marker-dot red"></i> <span data-i18n="mapFilterCritical">Critical</span></button>
+            <button type="button" class="pill-btn" data-map-filter="moderate"><i class="marker-dot amber"></i> <span data-i18n="mapFilterModerate">Moderate</span></button>
+            <button type="button" class="pill-btn" data-map-filter="cleared"><i class="marker-dot green"></i> <span data-i18n="mapFilterCleared">Cleared</span></button>
+          </div>
+          <span class="sim-label" data-i18n="mapSimBadge">Simulated Interactive Vector Map • Jabalpur</span>
+        </div>
+
+        <div class="map-layout reveal">
+          <!-- Interactive Vector Map of Jabalpur -->
+          <div class="map-canvas-box">
+            <div class="map-stage" id="jabalpur-map-stage">
+              <!-- Stylized SVG Geography of Jabalpur -->
+              <svg viewBox="0 0 800 520" class="jabalpur-svg-map" role="img" aria-label="Simulated map of Jabalpur showing hotspots">
+                <defs>
+                  <linearGradient id="riverGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#8ECAE6"/>
+                    <stop offset="100%" stop-color="#4EA8DE"/>
+                  </linearGradient>
+                  <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#DCE5D8" stroke-width="1"/>
+                  </pattern>
+                </defs>
+
+                <!-- Background & Grid -->
+                <rect width="800" height="520" fill="#F4F7F1"/>
+                <rect width="800" height="520" fill="url(#gridPattern)"/>
+
+                <!-- Green Belts (Dumna & Madan Mahal Hills) -->
+                <ellipse cx="660" cy="250" rx="110" ry="70" fill="#D8EBD8" opacity="0.8"/>
+                <text x="655" y="255" class="map-geo-label">Dumna Nature Reserve</text>
+
+                <ellipse cx="240" cy="325" rx="65" ry="38" fill="#DFECDC" opacity="0.85"/>
+                <text x="240" y="330" class="map-geo-label">Madan Mahal Hills</text>
+
+                <!-- Narmada River -->
+                <path d="M 0 445 Q 140 410, 260 440 T 520 420 T 800 455" fill="none" stroke="url(#riverGrad)" stroke-width="26" stroke-linecap="round" opacity="0.75"/>
+                <text x="415" y="427" class="map-river-label">Narmada River (Tilwara / Gwarighat Belt)</text>
+
+                <!-- Major Road Corridors -->
+                <g stroke="#CFD8CC" stroke-width="4" fill="none" stroke-linecap="round">
+                  <path d="M 110 150 L 380 220 L 650 130"/>
+                  <path d="M 380 80 L 380 410"/>
+                  <path d="M 160 350 L 380 220 L 570 330"/>
+                  <path d="M 210 110 L 380 220"/>
+                </g>
+
+                <!-- Zone Labels -->
+                <g class="map-area-labels">
+                  <text x="175" y="135">Vijay Nagar</text>
+                  <text x="415" y="85">Adhartal</text>
+                  <text x="615" y="125">Ranjhi</text>
+                  <text x="395" y="195">Civil Lines</text>
+                  <text x="315" y="245">Russel Chowk</text>
+                  <text x="205" y="290">Madan Mahal</text>
+                  <text x="275" y="365">Gorakhpur</text>
+                  <text x="485" y="310">Sadar Cantt</text>
+                  <text x="135" y="420">Tilwara Ghat</text>
+                  <text x="485" y="405">Gwarighat</text>
+                </g>
+              </svg>
+
+              <!-- Dynamic Marker Layer -->
+              <div class="map-markers-layer" id="map-markers-layer"></div>
+
+              <!-- Map Compass & Legend -->
+              <div class="map-legend-overlay">
+                <span><i class="marker-dot red"></i> <span data-i18n="legendCritical">Critical Overflow</span></span>
+                <span><i class="marker-dot amber"></i> <span data-i18n="legendModerate">Moderate / Queued</span></span>
+                <span><i class="marker-dot green"></i> <span data-i18n="legendCleared">Cleared Zone</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hotspot Detail Drawer -->
+          <aside class="card hotspot-detail-card" id="hotspot-detail-card">
+            <div class="hotspot-empty-state" id="hotspot-detail-content">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. REPORT GARBAGE SECTION -->
+    <section id="report" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="reportTag">Citizen Action</span>
+          <h2 data-i18n="reportTitle">Report a Garbage Issue</h2>
+          <p data-i18n="reportSubtitle">Spot an overflowing bin or illegal dumping in Jabalpur? Submit a report to generate a tracking ID and update the live dashboard.</p>
+        </div>
+
+        <div class="report-grid reveal">
+          <form class="card report-form" id="report-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reporter-name" data-i18n="labelName">Your Name</label>
+                <input type="text" id="reporter-name" required placeholder="e.g., Aarav Sharma" data-i18n-placeholder="phName" />
+              </div>
+
+              <div class="form-group">
+                <label for="report-location" data-i18n="labelLocation">Jabalpur Area / Ward *</label>
+                <select id="report-location" required>
+                  <option value="" data-i18n="selectArea">-- Select Jabalpur Area --</option>
+                  <option value="Vijay Nagar">Vijay Nagar (Zone 4)</option>
+                  <option value="Russel Chowk">Russel Chowk & Napier Town</option>
+                  <option value="Civil Lines">Civil Lines</option>
+                  <option value="Madan Mahal">Madan Mahal</option>
+                  <option value="Gorakhpur">Gorakhpur Market</option>
+                  <option value="Sadar Cantt">Sadar & Cantt</option>
+                  <option value="Adhartal">Adhartal</option>
+                  <option value="Ranjhi">Ranjhi</option>
+                  <option value="Tilwara Ghat">Tilwara Ghat</option>
+                  <option value="Gwarighat">Gwarighat</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="report-landmark" data-i18n="labelLandmark">Street / Landmark *</label>
+                <input type="text" id="report-landmark" required placeholder="e.g., Near Samdareeya Mall gate" data-i18n-placeholder="phLandmark" />
+              </div>
+
+              <div class="form-group">
+                <label for="report-category" data-i18n="labelCategory">Waste Category *</label>
+                <select id="report-category" required>
+                  <option value="Mixed / Overflowing Bin" data-i18n="catMixed">Mixed / Overflowing Bin</option>
+                  <option value="Wet Waste">Wet / Organic Waste</option>
+                  <option value="Dry Waste">Dry / Plastic Waste</option>
+                  <option value="Construction Debris">Construction / Bulk Debris</option>
+                  <option value="Hazardous / E-Waste">Hazardous / E-Waste</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="report-severity" data-i18n="labelSeverity">Urgency Level</label>
+              <div class="radio-pills">
+                <label class="radio-pill">
+                  <input type="radio" name="severity" value="critical" checked />
+                  <span data-i18n="sevHigh">High (Overflowing / Blocking Road)</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="severity" value="moderate" />
+                  <span data-i18n="sevMed">Moderate (Needs Scheduled Pickup)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="report-description" data-i18n="labelDescription">Problem Description *</label>
+              <textarea id="report-description" rows="3" required placeholder="Describe the waste issue, approximate quantity, and duration..." data-i18n-placeholder="phDesc"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="report-photo" data-i18n="labelPhoto">Upload Photograph (Optional)</label>
+              <div class="upload-box" id="upload-box">
+                <input type="file" id="report-photo" accept="image/*" />
+                <div class="upload-placeholder" id="upload-placeholder">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                  </svg>
+                  <span data-i18n="uploadHint">Click to select an image (JPG, PNG)</span>
+                </div>
+                <div class="photo-preview-wrap hidden" id="photo-preview-wrap">
+                  <img id="photo-preview-img" alt="Uploaded garbage spot preview" />
+                  <button type="button" class="remove-photo-btn" id="remove-photo-btn">&times;</button>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <span data-i18n="btnSubmitReport">Submit Garbage Report (+50 Eco Points)</span>
+            </button>
+          </form>
+
+          <!-- Live Complaint Confirmation & Lookup Panel -->
+          <div class="report-side-col">
+            <div class="card confirmation-card hidden" id="report-confirmation">
+              <div class="confirm-check">✓</div>
+              <h3 data-i18n="confirmTitle">Complaint Registered!</h3>
+              <p data-i18n="confirmSub">Thank you for helping keep Jabalpur clean. Your complaint has been saved locally and added to the Dashboard & Hotspot Map.</p>
+              <div class="ticket-box">
+                <span data-i18n="ticketLabel">Generated Complaint ID</span>
+                <strong id="generated-complaint-id">SWC-JBP-2026-0000</strong>
+                <button type="button" class="btn btn-sm btn-outline" id="copy-id-btn" data-i18n="btnCopyId">Copy ID</button>
+              </div>
+              <div class="ticket-meta" id="ticket-meta"></div>
+            </div>
+
+            <div class="card info-highlight-card">
+              <h3 data-i18n="howItWorksTitle">What happens after you report?</h3>
+              <ol class="step-list">
+                <li>
+                  <strong data-i18n="step1Title">Instant Ticket & Geo-Tag</strong>
+                  <span data-i18n="step1Desc">A unique SWC-JBP ID is generated and pinned onto the Jabalpur Hotspot Map.</span>
+                </li>
+                <li>
+                  <strong data-i18n="step2Title">Dashboard & Zone Routing</strong>
+                  <span data-i18n="step2Desc">Dashboard metrics update immediately and assign the nearest Jabalpur collection vehicle.</span>
+                </li>
+                <li>
+                  <strong data-i18n="step3Title">Earn Civic Eco Points</strong>
+                  <span data-i18n="step3Desc">You receive +50 Eco Points toward Jabalpur Recycling Rewards badges!</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COLLECTION SCHEDULE SECTION -->
+    <section id="schedule" class="section section-beige">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="schedTag">Door-to-Door Timings</span>
+          <h2 data-i18n="schedTitle">Jabalpur Waste Collection Schedule</h2>
+          <p data-i18n="schedSubtitle">Sample daily and weekly collection timings for segregated wet, dry, and e-waste vans across Jabalpur.</p>
+        </div>
+
+        <div class="schedule-toolbar reveal">
+          <input
+            type="text"
+            id="schedule-search"
+            class="waste-search-input"
+            placeholder="Filter by Jabalpur area (e.g., Civil Lines, Sadar, Gorakhpur)..."
+            data-i18n-placeholder="schedSearchPlaceholder"
+          />
+          <select id="schedule-waste-filter" class="select-input" aria-label="Filter schedule by waste type">
+            <option value="all" data-i18n="schedFilterAll">All Collection Types</option>
+            <option value="Wet & Dry Daily" data-i18n="schedFilterDaily">Wet & Dry Daily</option>
+            <option value="E-Waste & Hazardous" data-i18n="schedFilterEwaste">E-Waste & Hazardous</option>
+          </select>
+        </div>
+
+        <div class="table-card reveal">
+          <div class="table-responsive">
+            <table class="schedule-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thArea">Jabalpur Area / Ward</th>
+                  <th data-i18n="thDays">Collection Days</th>
+                  <th data-i18n="thTime">Time Slot</th>
+                  <th data-i18n="thType">Waste Stream</th>
+                  <th data-i18n="thVehicle">Vehicle / Route (Demo)</th>
+                </tr>
+              </thead>
+              <tbody id="schedule-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. RECYCLING REWARDS SECTION -->
+    <section id="rewards" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="rewardsTag">Gamified Sustainability</span>
+          <h2 data-i18n="rewardsTitle">Recycling Rewards & Eco-Badges</h2>
+          <p data-i18n="rewardsSubtitle">Log your daily green habits to earn Eco Points, unlock Jabalpur sustainability badges, and climb the ward leaderboard.</p>
+        </div>
+
+        <div class="rewards-grid reveal">
+          <!-- Citizen Eco Wallet -->
+          <div class="card eco-wallet-card">
+            <div class="wallet-top">
+              <div>
+                <span class="wallet-label" data-i18n="yourEcoScore">Your Citizen Eco Score</span>
+                <div class="wallet-points-row">
+                  <strong id="user-eco-points">120</strong>
+                  <span data-i18n="ptsUnit">Eco Points</span>
+                </div>
+              </div>
+              <div class="wallet-tier-badge" id="user-tier-badge">Narmada Guardian</div>
+            </div>
+
+            <div class="tier-progress-wrap">
+              <div class="progress-label">
+                <span id="next-tier-label">Next Badge: Zero-Waste Champion (300 pts)</span>
+                <strong id="next-tier-pct">40%</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="rewards-progress-fill" style="width: 40%"></div>
+              </div>
+            </div>
+
+            <h4 class="action-heading" data-i18n="logActionTitle">Log Eco-Action (Demo Interactive)</h4>
+            <div class="eco-action-buttons">
+              <button type="button" class="eco-action-btn" data-points="25" data-action="Composted Kitchen Wet Waste">
+                <span>🌱</span>
+                <div>
+                  <strong data-i18n="actCompost">Composted Wet Waste</strong>
+                  <small>+25 pts</small>
+                </div>
+              </button>
+              <button type="button" class="eco-action-btn" data-points="40" data-action="Handed Over Clean Dry Recyclables">
+                <span>♻️</span>
+                <div>
+                  <strong data-i18n="actDry">Recycled Plastic / Paper</strong>
+                  <small>+40 pts</small>
+                </div>
+              </button>
+              <button type="button" class="eco-action-btn" data-points="60" data-action="Dropped Off E-Waste Safely">
+                <span>🔋</span>
+                <div>
+                  <strong data-i18n="actEwaste">Safe E-Waste Drop-off</strong>
+                  <small>+60 pts</small>
+                </div>
+              </button>
+              <button type="button" class="eco-action-btn" data-points="30" data-action="Used Cloth Bag for Shopping">
+                <span>🛍️</span>
+                <div>
+                  <strong data-i18n="actBag">Zero-Plastic Shopping</strong>
+                  <small>+30 pts</small>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Achievements / Badges -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 data-i18n="badgesTitle">Unlockable Eco Badges</h3>
+                <p class="card-sub" data-i18n="badgesSub">Earn points via recycling actions and garbage reporting</p>
+              </div>
+            </div>
+            <div class="badges-grid" id="badges-grid">
+              <div class="badge-tile unlocked" data-threshold="50">
+                <div class="badge-emoji">🌿</div>
+                <strong data-i18n="badge1Name">Green Rookie</strong>
+                <small>50+ pts</small>
+              </div>
+              <div class="badge-tile unlocked" data-threshold="120">
+                <div class="badge-emoji">💧</div>
+                <strong data-i18n="badge2Name">Narmada Guardian</strong>
+                <small>120+ pts</small>
+              </div>
+              <div class="badge-tile" data-threshold="300">
+                <div class="badge-emoji">🏆</div>
+                <strong data-i18n="badge3Name">Zero-Waste Champion</strong>
+                <small>300+ pts</small>
+              </div>
+              <div class="badge-tile" data-threshold="500">
+                <div class="badge-emoji">🌍</div>
+                <strong data-i18n="badge4Name">Jabalpur Eco-Hero</strong>
+                <small>500+ pts</small>
+              </div>
+            </div>
+
+            <div class="leaderboard-box">
+              <h4 data-i18n="leaderboardTitle">Top Clean Zones Leaderboard (Demo)</h4>
+              <ul class="leaderboard-list">
+                <li><span>1. Vijay Nagar Eco-Club</span><strong>4,820 pts</strong></li>
+                <li><span>2. Civil Lines Green Society</span><strong>4,350 pts</strong></li>
+                <li><span>3. Sadar Youth Volunteers</span><strong>3,910 pts</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ABOUT US SECTION -->
+    <section id="about" class="section section-beige">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="aboutTag">Our Mission</span>
+          <h2 data-i18n="aboutTitle">About Project Swachh</h2>
+          <p data-i18n="aboutSubtitle">A student-led environmental technology initiative designed to modernize urban sanitation in Jabalpur, Madhya Pradesh.</p>
+        </div>
+
+        <div class="about-grid reveal">
+          <article class="card about-card">
+            <div class="about-icon">🎯</div>
+            <h3 data-i18n="purposeTitle">Project Purpose</h3>
+            <p data-i18n="purposeDesc">
+              Project Swachh bridges the gap between Jabalpur residents and municipal sanitation teams through transparent data, accessible waste education, and real-time community reporting.
+            </p>
+          </article>
+
+          <article class="card about-card">
+            <div class="about-icon">🚨</div>
+            <h3 data-i18n="problemTitle">Problem Statement</h3>
+            <p data-i18n="problemDesc">
+              Rapid urbanization in Jabalpur leads to overflowing roadside bins, mixed wet-and-dry waste that prevents recycling, delayed complaint resolution, and pollution near sensitive zones like Narmada Ghats.
+            </p>
+          </article>
+
+          <article class="card about-card">
+            <div class="about-icon">💡</div>
+            <h3 data-i18n="solutionTitle">Proposed Solution</h3>
+            <p data-i18n="solutionDesc">
+              An all-in-one digital platform combining instant geo-tagged citizen reporting, interactive hotspot analytics, clear 4-bin segregation guides, area collection schedules, and motivating recycling rewards.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT SECTION -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="contactTag">Get In Touch</span>
+          <h2 data-i18n="contactTitle">Contact Project Swachh</h2>
+          <p data-i18n="contactSubtitle">Have suggestions, want to volunteer for a Jabalpur cleanliness drive, or need project details? Reach out below.</p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="card contact-info-card">
+            <h3 data-i18n="contactInfoTitle">Project & Civic Helpdesk (Demo)</h3>
+            <p data-i18n="contactInfoDesc">Connecting schools, colleges, RWAs, and citizens across Jabalpur for a cleaner tomorrow.</p>
+
+            <div class="contact-details-list">
+              <div class="contact-item">
+                <span class="contact-badge">📍</span>
+                <div>
+                  <strong data-i18n="contactLocLabel">Location</strong>
+                  <span>Smart City Civic Hub, Wright Town / Civil Lines, Jabalpur, MP 482001</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-badge">📧</span>
+                <div>
+                  <strong data-i18n="contactEmailLabel">Email</strong>
+                  <span>hello@projectswachh-jabalpur.demo</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-badge">📞</span>
+                <div>
+                  <strong data-i18n="contactPhoneLabel">Swachhata Helpline (Demo)</strong>
+                  <span>1800-233-0761 (Demo) • Swachh Bharat 1969</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="card contact-form" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-name" data-i18n="contactFormName">Full Name *</label>
+                <input type="text" id="contact-name" required placeholder="Your name" data-i18n-placeholder="phContactName" />
+              </div>
+              <div class="form-group">
+                <label for="contact-email" data-i18n="contactFormEmail">Email Address *</label>
+                <input type="email" id="contact-email" required placeholder="you@example.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contact-subject" data-i18n="contactFormSubject">Topic *</label>
+              <select id="contact-subject" required>
+                <option value="Volunteer" data-i18n="optVolunteer">Join Jabalpur Cleanup Drive</option>
+                <option value="School Partnership" data-i18n="optSchool">School / College Eco-Club</option>
+                <option value="Feedback" data-i18n="optFeedback">Website Feedback</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contact-message" data-i18n="contactFormMsg">Message *</label>
+              <textarea id="contact-message" rows="4" required placeholder="Write your message here..." data-i18n-placeholder="phContactMsg"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="btnSendMessage">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>PROJECT SWACHH</strong>
+        <p data-i18n="heroTagline">"A Cleaner Jabalpur, A Greener Tomorrow."</p>
+        <small data-i18n="footerNote">Static environmental-tech prototype built with HTML, CSS & JavaScript for GitHub Pages. All dashboard metrics are demonstration figures.</small>
+      </div>
+
+      <div class="footer-links">
+        <h4 data-i18n="footerQuickLinks">Quick Links</h4>
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#dashboard" data-i18n="navDashboard">Dashboard</a>
+        <a href="#classification" data-i18n="navClassification">Waste Guide</a>
+        <a href="#map-section" data-i18n="navMap">Hotspot Map</a>
+      </div>
+
+      <div class="footer-links">
+        <h4 data-i18n="footerCitizen">Citizen Tools</h4>
+        <a href="#report" data-i18n="navReport">Report Garbage</a>
+        <a href="#schedule" data-i18n="navSchedule">Collection Schedule</a>
+        <a href="#rewards" data-i18n="navRewards">Recycling Rewards</a>
+        <a href="#contact" data-i18n="navContact">Contact Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 Project Swachh – Jabalpur, Madhya Pradesh.</span>
+        <a href="#home" class="back-to-top" data-i18n="backToTop">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
+
+2. style.css
+
+/* =========================================================
+   PROJECT SWACHH – Style Sheet
+   Theme: Green, White & Warm Beige Environmental-Tech
+   ========================================================= */
+
+:root {
+  --green-900: #143628;
+  --green-800: #1b4332;
+  --green-700: #2d6a4f;
+  --green-600: #40916c;
+  --green-500: #52b788;
+  --green-100: #e7f4ec;
+  --green-50: #f3faf5;
+
+  --beige-50: #faf8f3;
+  --beige-100: #f4efe4;
+  --beige-200: #e6decb;
+
+  --white: #ffffff;
+  --text-dark: #18261f;
+  --text-muted: #52635a;
+  --border-color: #dde5dc;
+
+  --red: #d64545;
+  --red-bg: #fdecec;
+  --amber: #d98218;
+  --amber-bg: #fef4e6;
+  --blue: #2574a9;
+  --blue-bg: #eaf4fb;
+
+  --shadow-sm: 0 4px 14px rgba(20, 54, 40, 0.06);
+  --shadow-md: 0 12px 30px rgba(20, 54, 40, 0.09);
+  --shadow-lg: 0 20px 50px rgba(20, 54, 40, 0.14);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  color: var(--text-dark);
+  background-color: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Outfit', 'Noto Sans Devanagari', system-ui, sans-serif;
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+}
+
+/* =========================================================
+   HEADER & NAVIGATION
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  transition: box-shadow var(--transition);
+}
+
+.site-header.scrolled {
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 74px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--green-800);
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  color: var(--green-700);
+  display: inline-flex;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-text strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.brand-text small {
+  font-size: 0.72rem;
+  color: var(--green-600);
+  font-weight: 600;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-link {
+  padding: 0.45rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: background-color var(--transition), color var(--transition);
+  white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--green-800);
+  background-color: var(--green-100);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--beige-50);
+  color: var(--green-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.icon-btn:hover {
+  background: var(--green-100);
+  border-color: var(--green-500);
+}
+
+.lang-toggle {
+  border: 1px solid var(--green-700);
+  background: var(--green-800);
+  color: var(--white);
+  border-radius: 999px;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.lang-toggle:hover {
+  background: var(--green-700);
+  transform: translateY(-1px);
+}
+
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--white);
+  cursor: pointer;
+  padding: 0 8px;
+}
+
+.mobile-menu-btn span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--green-800);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  padding: 0.75rem 1.25rem 1.25rem;
+  background: var(--white);
+  border-top: 1px solid var(--border-color);
+}
+
+.mobile-nav.open {
+  display: flex;
+}
+
+.mobile-nav-link {
+  padding: 0.7rem 0.5rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  border-bottom: 1px solid var(--beige-100);
+}
+
+/* =========================================================
+   SEARCH MODAL
+   ========================================================= */
+.search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8vh;
+}
+
+.search-modal.open {
+  display: flex;
+}
+
+.search-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 54, 40, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.search-modal-panel {
+  position: relative;
+  width: min(640px, 92%);
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 1.1rem;
+  z-index: 1;
+  animation: popIn 0.2s ease;
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1.5px solid var(--green-600);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.85rem;
+  background: var(--beige-50);
+}
+
+.search-input-wrap input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 0.96rem;
+  font-family: inherit;
+  color: var(--text-dark);
+}
+
+.close-search-btn {
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.search-modal-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0.6rem 0.25rem;
+}
+
+.search-results {
+  max-height: 330px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.search-result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: left;
+  background: var(--white);
+  width: 100%;
+  font-family: inherit;
+}
+
+.search-result-item:hover {
+  background: var(--green-50);
+  border-color: var(--green-500);
+}
+
+.search-result-type {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--beige-100);
+  color: var(--green-800);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   BUTTONS & SHARED SECTION STYLES
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.45rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--green-800), var(--green-700));
+  color: var(--white);
+  box-shadow: 0 8px 20px rgba(45, 106, 79, 0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(45, 106, 79, 0.34);
+}
+
+.btn-secondary {
+  background: var(--beige-100);
+  color: var(--green-800);
+  border-color: var(--beige-200);
+}
+
+.btn-secondary:hover {
+  background: var(--beige-200);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--green-700);
+  color: var(--green-800);
+}
+
+.btn-outline:hover {
+  background: var(--green-100);
+}
+
+.btn-sm {
+  padding: 0.42rem 0.85rem;
+  font-size: 0.8rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.section {
+  padding: 5.2rem 0;
+}
+
+.section-beige {
+  background-color: var(--beige-50);
+  border-top: 1px solid var(--beige-200);
+  border-bottom: 1px solid var(--beige-200);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 3rem;
+}
+
+.section-tag {
+  display: inline-block;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  background: var(--green-100);
+  color: var(--green-800);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+
+.section-header h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  color: var(--green-900);
+}
+
+.section-header p {
+  font-size: 1.03rem;
+}
+
+.demo-disclaimer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--beige-100);
+  border: 1px solid var(--beige-200);
+  color: var(--green-900);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-top: 0.75rem;
+  text-align: left;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.card-head h3 {
+  font-size: 1.15rem;
+  color: var(--green-900);
+  margin-bottom: 0.15rem;
+}
+
+.card-sub {
+  font-size: 0.84rem;
+  margin: 0;
+}
+
+.badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-green {
+  background: var(--green-100);
+  color: var(--green-800);
+}
+
+.badge-beige {
+  background: var(--beige-100);
+  color: var(--green-900);
+}
+
+/* =========================================================
+   1. HERO SECTION
+   ========================================================= */
+.hero-section {
+  position: relative;
+  padding: 4.5rem 0 5.5rem;
+  background: radial-gradient(circle at top right, #e9f5ed 0%, #faf8f3 48%, #ffffff 100%);
+  overflow: hidden;
+}
+
+.hero-bg-shapes .shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.shape-1 {
+  width: 340px;
+  height: 340px;
+  background: rgba(82, 183, 136, 0.22);
+  top: -80px;
+  right: -60px;
+}
+
+.shape-2 {
+  width: 280px;
+  height: 280px;
+  background: rgba(230, 222, 203, 0.65);
+  bottom: -60px;
+  left: -80px;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--green-800);
+  margin-bottom: 1.2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.pulse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green-500);
+  box-shadow: 0 0 0 0 rgba(82, 183, 136, 0.7);
+  animation: pulseRing 2s infinite;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.1rem, 4.3vw, 3.35rem);
+  color: var(--green-900);
+  margin-bottom: 1.1rem;
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, var(--green-800), var(--green-600));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+  font-size: 1.07rem;
+  max-width: 580px;
+  margin-bottom: 1.8rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 2.2rem;
+}
+
+.hero-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--beige-200);
+}
+
+.highlight-item strong {
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.55rem;
+  color: var(--green-800);
+}
+
+.highlight-item span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.eco-visual-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-lg);
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.eco-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+}
+
+.eco-chip {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--green-800);
+  background: var(--beige-100);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+}
+
+.eco-status {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--green-700);
+}
+
+.eco-ring-wrapper {
+  position: relative;
+  width: 175px;
+  height: 175px;
+  margin: 0.5rem auto 1.25rem;
+}
+
+.eco-ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--beige-100);
+  stroke-width: 14;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--green-600);
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-dasharray: 465;
+  stroke-dashoffset: 148;
+  transition: stroke-dashoffset 1.2s ease;
+}
+
+.eco-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.eco-percent {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--green-900);
+}
+
+.eco-mini-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.eco-mini-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--beige-50);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--beige-200);
+}
+
+.eco-mini-box strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.eco-mini-box small {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.mini-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.mini-dot.green { background: var(--green-600); }
+.mini-dot.blue { background: var(--blue); }
+.mini-dot.amber { background: var(--amber); }
+
+/* =========================================================
+   2. DASHBOARD SECTION
+   ========================================================= */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.kpi-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.3rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition);
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+}
+
+.kpi-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kpi-total { background: var(--beige-100); color: var(--green-800); }
+.kpi-resolved { background: var(--green-100); color: var(--green-700); }
+.kpi-pending { background: var(--amber-bg); color: var(--amber); }
+.kpi-waste { background: var(--blue-bg); color: var(--blue); }
+
+.kpi-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.kpi-value {
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.7rem;
+  color: var(--green-900);
+  margin: 0.15rem 0;
+}
+
+.kpi-trend {
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.kpi-trend.positive { color: var(--green-700); }
+.kpi-trend.warning { color: var(--amber); }
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.canvas-wrap canvas {
+  width: 100%;
+  display: block;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  margin-right: 0.35rem;
+}
+
+.legend-dot.collected { background: var(--green-800); }
+.legend-dot.recycled { background: var(--green-500); }
+
+.doughnut-layout {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.doughnut-wrap {
+  flex: 0 0 210px;
+}
+
+.mix-legend {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.mix-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mix-legend-left {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+
+.mix-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.dashboard-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.progress-track {
+  height: 10px;
+  background: var(--beige-100);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-700), var(--green-500));
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+.complaints-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-height: 295px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.complaint-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--beige-50);
+}
+
+.complaint-row-info strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--green-900);
+}
+
+.complaint-row-info small {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.status-toggle-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: var(--transition);
+}
+
+.status-toggle-btn.pending {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.status-toggle-btn.resolved {
+  background: var(--green-100);
+  color: var(--green-700);
+}
+
+/* =========================================================
+   3. WASTE CLASSIFICATION SECTION
+   ========================================================= */
+.waste-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.waste-search-input {
+  flex: 1;
+  min-width: 240px;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--border-color);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  background: var(--white);
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.waste-search-input:focus {
+  border-color: var(--green-600);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.52rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--white);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.pill-btn.active,
+.pill-btn:hover {
+  background: var(--green-800);
+  color: var(--white);
+  border-color: var(--green-800);
+}
+
+.waste-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.35rem;
+}
+
+.waste-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-top: 5px solid var(--green-600);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.waste-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.waste-wet { border-top-color: var(--green-600); }
+.waste-dry { border-top-color: var(--blue); }
+.waste-hazardous { border-top-color: var(--red); }
+.waste-ewaste { border-top-color: #2b2d42; }
+
+.waste-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.bin-badge {
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.bin-green { background: var(--green-100); color: var(--green-800); }
+.bin-blue { background: var(--blue-bg); color: var(--blue); }
+.bin-red { background: var(--red-bg); color: var(--red); }
+.bin-dark { background: #eceef2; color: #2b2d42; }
+
+.waste-icon {
+  font-size: 1.65rem;
+}
+
+.waste-card h3 {
+  font-size: 1.22rem;
+  color: var(--green-900);
+}
+
+.waste-desc {
+  font-size: 0.92rem;
+}
+
+.waste-examples ul {
+  margin: 0.4rem 0 0.9rem;
+  padding-left: 1.15rem;
+  color: var(--text-muted);
+  font-size: 0.89rem;
+}
+
+.waste-instruction {
+  background: var(--beige-50);
+  border: 1px solid var(--beige-200);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.86rem;
+}
+
+/* =========================================================
+   4. HOTSPOT MAP SECTION
+   ========================================================= */
+.map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.sim-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--green-800);
+  background: var(--beige-100);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--beige-200);
+}
+
+.marker-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.marker-dot.red { background: var(--red); }
+.marker-dot.amber { background: var(--amber); }
+.marker-dot.green { background: var(--green-600); }
+
+.map-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.map-canvas-box {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.map-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 800 / 520;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--beige-200);
+}
+
+.jabalpur-svg-map {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.map-geo-label {
+  font-size: 12px;
+  fill: #3d6b4c;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.map-river-label {
+  font-size: 12px;
+  fill: #1c5b80;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.map-area-labels text {
+  font-size: 13px;
+  fill: #2c4135;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.map-markers-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid var(--white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.2s ease;
+  padding: 0;
+}
+
+.map-pin:hover,
+.map-pin.selected {
+  transform: translate(-50%, -50%) scale(1.28);
+  z-index: 4;
+}
+
+.map-pin.critical {
+  background: var(--red);
+  animation: pinPulse 2s infinite;
+}
+.map-pin.moderate { background: var(--amber); }
+.map-pin.cleared { background: var(--green-600); }
+
+.map-legend-overlay {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 0.42rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid var(--border-color);
+}
+
+.hotspot-detail-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hotspot-status-pill {
+  display: inline-block;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.hotspot-status-pill.critical { background: var(--red-bg); color: var(--red); }
+.hotspot-status-pill.moderate { background: var(--amber-bg); color: var(--amber); }
+.hotspot-status-pill.cleared { background: var(--green-100); color: var(--green-700); }
+
+.hotspot-meta-list {
+  margin: 1rem 0;
+  padding: 0.85rem;
+  background: var(--beige-50);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--beige-200);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+}
+
+.hotspot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+/* =========================================================
+   5. REPORT GARBAGE SECTION
+   ========================================================= */
+.report-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1.05rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--green-900);
+  margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.select-input {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+  background: var(--white);
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.select-input:focus {
+  border-color: var(--green-600);
+}
+
+.radio-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.radio-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--beige-50);
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.radio-pill input {
+  width: auto;
+  margin: 0;
+}
+
+.upload-box {
+  position: relative;
+  border: 2px dashed var(--beige-200);
+  border-radius: var(--radius-sm);
+  background: var(--beige-50);
+  padding: 1.25rem;
+  text-align: center;
+  transition: border-color var(--transition);
+}
+
+.upload-box:hover {
+  border-color: var(--green-600);
+}
+
+.upload-box input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.photo-preview-wrap {
+  position: relative;
+  display: inline-block;
+  z-index: 2;
+}
+
+.photo-preview-wrap img {
+  max-height: 150px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.remove-photo-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: var(--red);
+  color: var(--white);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.report-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.confirmation-card {
+  border: 2px solid var(--green-500);
+  background: var(--green-50);
+  text-align: center;
+}
+
+.confirm-check {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 0.75rem;
+  border-radius: 50%;
+  background: var(--green-700);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.ticket-box {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem;
+  margin: 0.9rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ticket-box span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.ticket-box strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  color: var(--green-800);
+  letter-spacing: 0.04em;
+}
+
+.ticket-meta {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.step-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.step-list strong {
+  display: block;
+  color: var(--green-900);
+  font-size: 0.94rem;
+}
+
+.step-list span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   6. COLLECTION SCHEDULE SECTION
+   ========================================================= */
+.schedule-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.schedule-toolbar .select-input {
+  max-width: 260px;
+}
+
+.table-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.schedule-table th {
+  background: var(--green-800);
+  color: var(--white);
+  padding: 0.95rem 1.1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.schedule-table td {
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--beige-200);
+}
+
+.schedule-table tbody tr:hover {
+  background: var(--green-50);
+}
+
+/* =========================================================
+   7. RECYCLING REWARDS SECTION
+   ========================================================= */
+.rewards-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.35rem;
+}
+
+.eco-wallet-card {
+  background: linear-gradient(160deg, #ffffff 0%, #f4faf6 100%);
+}
+
+.wallet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.wallet-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.wallet-points-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.wallet-points-row strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.5rem;
+  color: var(--green-800);
+}
+
+.wallet-tier-badge {
+  background: var(--green-800);
+  color: var(--white);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.tier-progress-wrap {
+  margin-bottom: 1.35rem;
+}
+
+.action-heading {
+  font-size: 0.95rem;
+  color: var(--green-900);
+  margin-bottom: 0.75rem;
+}
+
+.eco-action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.eco-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: var(--transition);
+}
+
+.eco-action-btn span {
+  font-size: 1.35rem;
+}
+
+.eco-action-btn strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--green-900);
+}
+
+.eco-action-btn small {
+  color: var(--green-700);
+  font-weight: 700;
+}
+
+.eco-action-btn:hover {
+  border-color: var(--green-600);
+  background: var(--green-50);
+  transform: translateY(-2px);
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.badge-tile {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+  text-align: center;
+  background: var(--beige-50);
+  opacity: 0.55;
+  transition: var(--transition);
+}
+
+.badge-tile.unlocked {
+  opacity: 1;
+  background: var(--green-50);
+  border-color: var(--green-500);
+}
+
+.badge-emoji {
+  font-size: 1.65rem;
+  margin-bottom: 0.25rem;
+}
+
+.badge-tile strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--green-900);
+}
+
+.badge-tile small {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.leaderboard-box {
+  background: var(--beige-50);
+  border: 1px solid var(--beige-200);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+}
+
+.leaderboard-box h4 {
+  font-size: 0.92rem;
+  color: var(--green-900);
+  margin-bottom: 0.55rem;
+}
+
+.leaderboard-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+}
+
+.leaderboard-list li {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* =========================================================
+   8. ABOUT & 9. CONTACT SECTIONS
+   ========================================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+}
+
+.about-card {
+  text-align: left;
+}
+
+.about-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 1.5rem;
+}
+
+.contact-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.contact-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.contact-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--beige-100);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-item strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--green-900);
+}
+
+.contact-item span {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   FOOTER & TOAST
+   ========================================================= */
+.site-footer {
+  background: var(--green-900);
+  color: #dce8e0;
+  padding-top: 3.5rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr;
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.footer-brand strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  color: var(--white);
+}
+
+.footer-brand p {
+  color: var(--green-500);
+  font-weight: 600;
+  margin: 0.35rem 0 0.65rem;
+}
+
+.footer-brand small {
+  color: #b4c8bc;
+  display: block;
+  max-width: 400px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-links h4 {
+  color: var(--white);
+  font-size: 0.96rem;
+  margin-bottom: 0.35rem;
+}
+
+.footer-links a {
+  font-size: 0.88rem;
+  color: #c2d4c8;
+  transition: color var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--white);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 1.15rem 0;
+  font-size: 0.84rem;
+}
+
+.footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.back-to-top {
+  font-weight: 700;
+  color: var(--green-500);
+}
+
+.toast-container {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.toast {
+  background: var(--green-900);
+  color: var(--white);
+  padding: 0.85rem 1.15rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-left: 4px solid var(--green-500);
+  animation: slideUp 0.25s ease;
+  max-width: 340px;
+}
+
+/* =========================================================
+   ANIMATIONS & REVEAL
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(82, 183, 136, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(82, 183, 136, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(82, 183, 136, 0); }
+}
+
+@keyframes pinPulse {
+  0% { box-shadow: 0 0 0 0 rgba(214, 69, 69, 0.65); }
+  70% { box-shadow: 0 0 0 11px rgba(214, 69, 69, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(214, 69, 69, 0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 1080px) {
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: flex;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .charts-grid,
+  .dashboard-bottom-grid,
+  .map-layout,
+  .report-grid,
+  .rewards-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .waste-grid,
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .doughnut-layout {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 3.6rem 0;
+  }
+  .kpi-grid,
+  .form-row,
+  .eco-action-buttons,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-highlights {
+    grid-template-columns: 1fr 1fr;
+  }
+  .badges-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+3. script.js
+
+/* =========================================================
+   PROJECT SWACHH – Interactive Logic
+   Storage: localStorage (No backend required)
+   ========================================================= */
+
+(() => {
+  'use strict';
+
+  // -----------------------------
+  // STORAGE KEYS & DEMO DEFAULTS
+  // -----------------------------
+  const STORAGE_KEYS = {
+    complaints: 'swachh_jbp_complaints_v1',
+    points: 'swachh_jbp_eco_points_v1',
+    lang: 'swachh_jbp_lang_v1'
+  };
+
+  // Baseline demonstration figures (displayed alongside localStorage submissions)
+  const BASELINE_DEMO = {
+    totalComplaints: 142,
+    resolvedComplaints: 119,
+    wasteCollectedKg: 48620,
+    recycledKg: 33256,
+    weeklyData: [
+      { day: 'Mon', collected: 6400, recycled: 4200 },
+      { day: 'Tue', collected: 6950, recycled: 4650 },
+      { day: 'Wed', collected: 7100, recycled: 4900 },
+      { day: 'Thu', collected: 6700, recycled: 4550 },
+      { day: 'Fri', collected: 7350, recycled: 5150 },
+      { day: 'Sat', collected: 7620, recycled: 5380 },
+      { day: 'Sun', collected: 6500, recycled: 4426 }
+    ],
+    wasteMix: [
+      { label: 'Wet / Organic', pct: 52, color: '#2D6A4F' },
+      { label: 'Dry / Recyclable', pct: 31, color: '#2574A9' },
+      { label: 'Hazardous', pct: 10, color: '#D64545' },
+      { label: 'E-Waste', pct: 7, color: '#D98218' }
+    ]
+  };
+
+  // Seed demonstration citizen complaints
+  const SEED_COMPLAINTS = [
+    {
+      id: 'SWC-JBP-2026-1041',
+      name: 'Riya Verma',
+      area: 'Russel Chowk',
+      landmark: 'Near Jyoti Cinema Crossing',
+      category: 'Mixed / Overflowing Bin',
+      severity: 'critical',
+      description: 'Public dustbin overflowing after evening market rush.',
+      status: 'pending',
+      date: '2026-12-07',
+      photo: null
+    },
+    {
+      id: 'SWC-JBP-2026-1039',
+      name: 'Ankit Tiwari',
+      area: 'Vijay Nagar',
+      landmark: 'Scheme No. 54 Park Gate',
+      category: 'Dry Waste',
+      severity: 'moderate',
+      description: 'Plastic wrappers accumulated along corner boundary wall.',
+      status: 'resolved',
+      date: '2026-12-06',
+      photo: null
+    },
+    {
+      id: 'SWC-JBP-2026-1035',
+      name: 'Meera Patel',
+      area: 'Gorakhpur',
+      landmark: 'Gorakhpur Sabzi Mandi Lane',
+      category: 'Wet Waste',
+      severity: 'critical',
+      description: 'Vegetable market organic waste awaiting afternoon pickup.',
+      status: 'pending',
+      date: '2026-12-06',
+      photo: null
+    },
+    {
+      id: 'SWC-JBP-2026-1028',
+      name: 'Saurabh Dubey',
+      area: 'Civil Lines',
+      landmark: 'Near Pachpedi Road',
+      category: 'Wet Waste',
+      severity: 'moderate',
+      description: 'Fallen garden leaves stacked beside drain.',
+      status: 'resolved',
+      date: '2026-12-05',
+      photo: null
+    }
+  ];
+
+  // Coordinates (% on 800x520 simulated Jabalpur vector map)
+  const AREA_COORDS = {
+    'Vijay Nagar': { x: 24, y: 27 },
+    'Adhartal': { x: 54, y: 18 },
+    'Ranjhi': { x: 79, y: 25 },
+    'Civil Lines': { x: 52, y: 39 },
+    'Russel Chowk': { x: 42, y: 48 },
+    'Madan Mahal': { x: 28, y: 56 },
+    'Gorakhpur': { x: 36, y: 70 },
+    'Sadar Cantt': { x: 63, y: 60 },
+    'Tilwara Ghat': { x: 20, y: 82 },
+    'Gwarighat': { x: 63, y: 79 }
+  };
+
+  // Sample static hotspots across Jabalpur
+  const BASE_HOTSPOTS = [
+    {
+      id: 'HS-01',
+      area: 'Russel Chowk',
+      title: 'Russel Chowk Market Corner',
+      status: 'critical',
+      wasteType: 'Mixed Commercial & Packaging Waste',
+      updated: '25 mins ago (Demo)',
+      notes: 'High footfall commercial hub; evening compactor van dispatched.',
+      x: 42,
+      y: 48
+    },
+    {
+      id: 'HS-02',
+      area: 'Gorakhpur',
+      title: 'Gorakhpur Sabzi Mandi Point',
+      status: 'critical',
+      wasteType: 'Wet Vegetable & Organic Waste',
+      updated: '40 mins ago (Demo)',
+      notes: 'Organic waste scheduled for bio-compost transfer vehicle.',
+      x: 36,
+      y: 70
+    },
+    {
+      id: 'HS-03',
+      area: 'Adhartal',
+      title: 'Adhartal Bus Stand Sector',
+      status: 'moderate',
+      wasteType: 'Dry Plastic & Paper Litter',
+      updated: '2 hours ago (Demo)',
+      notes: 'Sweeping crew assigned for 3:00 PM afternoon shift.',
+      x: 54,
+      y: 18
+    },
+    {
+      id: 'HS-04',
+      area: 'Madan Mahal',
+      title: 'Madan Mahal Station Road',
+      status: 'moderate',
+      wasteType: 'Mixed Street Bin',
+      updated: '3 hours ago (Demo)',
+      notes: 'Bin at 70% capacity; scheduled for evening clearance.',
+      x: 28,
+      y: 56
+    },
+    {
+      id: 'HS-05',
+      area: 'Vijay Nagar',
+      title: 'Vijay Nagar Scheme 54 Park',
+      status: 'cleared',
+      wasteType: 'Segregated Wet & Dry',
+      updated: 'Cleared at 8:45 AM (Demo)',
+      notes: '100% door-to-door segregation compliance this week.',
+      x: 24,
+      y: 27
+    },
+    {
+      id: 'HS-06',
+      area: 'Civil Lines',
+      title: 'Civil Lines Smart Corridor',
+      status: 'cleared',
+      wasteType: 'Garden & Dry Waste',
+      updated: 'Cleared at 9:10 AM (Demo)',
+      notes: 'Zero-litter model zone with twin color-coded smart bins.',
+      x: 52,
+      y: 39
+    },
+    {
+      id: 'HS-07',
+      area: 'Tilwara Ghat',
+      title: 'Tilwara Narmada Ghat Bank',
+      status: 'cleared',
+      wasteType: 'Floral & Puja Organic Waste',
+      updated: 'Cleared at 7:30 AM (Demo)',
+      notes: 'Dedicated floral waste bin protecting Narmada riverfront.',
+      x: 20,
+      y: 82
+    },
+    {
+      id: 'HS-08',
+      area: 'Ranjhi',
+      title: 'Ranjhi Main Bazaar Square',
+      status: 'moderate',
+      wasteType: 'Dry Cardboard & Packaging',
+      updated: '1 hour ago (Demo)',
+      notes: 'MRF collection van scheduled for 4:30 PM.',
+      x: 79,
+      y: 25
+    }
+  ];
+
+  // Sample Jabalpur Collection Schedule Data
+  const COLLECTION_SCHEDULES = [
+    { area: 'Vijay Nagar & Scheme 54', days: 'Mon – Sun (Daily)', time: '07:00 AM – 09:00 AM', type: 'Wet & Dry Daily', vehicle: 'JBP-SWC-04 (Tipper)' },
+    { area: 'Civil Lines & Pachpedi', days: 'Mon – Sun (Daily)', time: '07:30 AM – 09:30 AM', type: 'Wet & Dry Daily', vehicle: 'JBP-SWC-01 (Smart Van)' },
+    { area: 'Russel Chowk & Napier Town', days: 'Mon – Sun (Twice Daily)', time: '08:00 AM & 07:30 PM', type: 'Wet & Dry Daily', vehicle: 'JBP-SWC-07 (Compactor)' },
+    { area: 'Madan Mahal & Wright Town', days: 'Mon – Sun (Daily)', time: '07:15 AM – 09:45 AM', type: 'Wet & Dry Daily', vehicle: 'JBP-SWC-09 (Tipper)' },
+    { area: 'Gorakhpur & Rampur', days: 'Mon – Sun (Daily)', time: '06:45 AM – 09:00 AM', type: 'Wet & Dry Daily', vehicle: 'JBP-SWC-11 (Tipper)' },
+    { area: 'Sadar & Cantt Area', days: 'Mon – Sun (Daily)', time: '07:00 AM – 09:15 AM', type: 'Wet & Dry Daily', vehicle: 'JBP-SWC-03 (Smart Van)' },
+    { area: 'Adhartal & Suhagi', days: 'Mon – Sat', time: '08:00 AM – 10:30 AM', type: 'Wet & Dry Daily', vehicle: 'JBP-SWC-14 (Tipper)' },
+    { area: 'Ranjhi & Khamaria', days: 'Mon – Sat', time: '08:15 AM – 10:45 AM', type: 'Wet & Dry Daily', vehicle: 'JBP-SWC-16 (Tipper)' },
+    { area: 'Tilwara Ghat & Gwarighat', days: 'Mon – Sun (Morning)', time: '06:30 AM – 08:30 AM', type: 'Wet & Dry Daily', vehicle: 'JBP-SWC-18 (Ghat Eco-Van)' },
+    { area: 'All Jabalpur Zones (Special)', days: 'Every Sunday', time: '10:00 AM – 02:00 PM', type: 'E-Waste & Hazardous', vehicle: 'JBP-EWASTE-01 (Special Unit)' }
+  ];
+
+  // -----------------------------
+  // ENGLISH / HINDI TRANSLATIONS
+  // -----------------------------
+  const TRANSLATIONS = {
+    en: {
+      brandCity: 'Jabalpur, MP',
+      navHome: 'Home',
+      navDashboard: 'Dashboard',
+      navClassification: 'Waste Guide',
+      navMap: 'Hotspot Map',
+      navReport: 'Report',
+      navSchedule: 'Schedule',
+      navRewards: 'Rewards',
+      navAbout: 'About',
+      navContact: 'Contact',
+      searchPlaceholder: 'Search Jabalpur areas, waste types (battery, plastic), schedules, or complaint IDs...',
+      searchHint: 'Try searching: "Vijay Nagar", "E-Waste", "Wet Waste", "Russel Chowk", or "SWC"',
+      heroBadge: 'Smart Waste Initiative • Jabalpur, Madhya Pradesh',
+      heroTitlePrefix: 'PROJECT SWACHH',
+      heroTagline: '"A Cleaner Jabalpur, A Greener Tomorrow."',
+      heroDesc: 'Empowering Jabalpur citizens with smart waste tracking, instant garbage reporting, scientific segregation guides, and gamified recycling rewards—building a zero-waste Sanskardhani along the Narmada.',
+      btnExploreDashboard: 'Explore Dashboard',
+      btnReportGarbage: 'Report Garbage',
+      heroStat1: 'Resolution Rate (Demo)',
+      heroStat2: 'Waste Diverted (Demo)',
+      heroStat3: 'Jabalpur Zones Covered',
+      heroVisualChip: 'Live Civic Sustainability Hub',
+      heroVisualActive: 'Active • Jabalpur',
+      heroRecycleLabel: 'Recycling Target',
+      wetWasteShort: 'Wet Waste',
+      dryWasteShort: 'Dry Waste',
+      hazWasteShort: 'Hazardous',
+      eWasteShort: 'E-Waste',
+      heroCompostNote: 'Composted into Bio-Manure',
+      heroRecycleNote: 'Sent to MRF Recovery',
+      heroSafeNote: 'Certified Safe Dismantling',
+      dashTag: 'Analytics & Impact',
+      dashTitle: 'Jabalpur Waste Management Dashboard',
+      dashSubtitle: 'Real-time simulation tracking citizen reports, waste collection tonnage, and recycling recovery across Jabalpur.',
+      demoBanner: 'Demonstration Data: Initial figures are simulated for project presentation. New citizen complaints submitted via the form update these metrics live via localStorage.',
+      kpiTotal: 'Total Complaints (Demo)',
+      kpiResolved: 'Resolved Complaints (Demo)',
+      kpiPending: 'Pending Complaints (Demo)',
+      kpiCollected: 'Waste Collected (Demo)',
+      kpiUpdatesLive: 'Updates with new reports',
+      kpiInQueue: 'Assigned to ward teams',
+      chartWeeklyTitle: 'Weekly Waste Collected vs Recycled (kg)',
+      chartDemoSub: 'Demonstration data • Last 7 days in Jabalpur',
+      badgeDemo: 'Demo Data',
+      legendCollected: 'Collected (kg)',
+      legendRecycled: 'Recycled / Composted (kg)',
+      chartMixTitle: 'Waste Stream Breakdown',
+      chartMixSub: 'Demonstration composition by category',
+      badgeUpdated: 'Live Sync',
+      recycleProgressTitle: 'Ward Recycling Progress (Demo)',
+      recycleProgressSub: 'Demonstration monthly targets across key Jabalpur zones',
+      recentReportsTitle: 'Recent Citizen Reports',
+      recentReportsSub: 'Stored locally in browser • Click status to simulate resolution',
+      btnResetDemo: 'Reset Demo',
+      wasteTag: 'Source Segregation Guide',
+      wasteTitle: 'Waste Classification & Disposal Guide',
+      wasteSubtitle: "Properly separating waste at home keeps Jabalpur's streets clean and doubles recycling recovery.",
+      wasteSearchPlaceholder: 'Type an item (e.g., banana peel, plastic bottle, battery, phone)...',
+      filterAll: 'All',
+      greenBin: 'Green Bin',
+      blueBin: 'Blue Bin',
+      redBin: 'Red Bin',
+      ewasteBin: 'Special E-Bin',
+      wetTitle: 'Wet / Biodegradable Waste',
+      wetDesc: 'Kitchen and organic waste that decomposes naturally and can be turned into rich compost or biogas.',
+      dryTitle: 'Dry / Recyclable Waste',
+      dryDesc: 'Clean, non-biodegradable materials that can be sorted at Material Recovery Facilities (MRF) and recycled.',
+      hazTitle: 'Domestic Hazardous Waste',
+      hazDesc: 'Toxic, infectious, or flammable household items that harm sanitation workers and pollute soil or water.',
+      ewasteTitle: 'Electronic Waste (E-Waste)',
+      ewasteDesc: 'Discarded electronics containing heavy metals (lead, mercury) alongside recoverable gold, copper, and lithium.',
+      examplesLabel: 'Examples:',
+      disposalLabel: 'Disposal Instructions:',
+      mapTag: 'Spatial Monitoring',
+      mapTitle: 'Jabalpur Garbage Hotspot Map (Simulated)',
+      mapSubtitle: 'Interactive simulated map showing priority garbage hotspots, Narmada Ghat zones, and cleared locations across Jabalpur.',
+      mapFilterAll: 'All Hotspots',
+      mapFilterCritical: 'Critical',
+      mapFilterModerate: 'Moderate',
+      mapFilterCleared: 'Cleared',
+      mapSimBadge: 'Simulated Interactive Vector Map • Jabalpur',
+      legendCritical: 'Critical Overflow',
+      legendModerate: 'Moderate / Queued',
+      legendCleared: 'Cleared Zone',
+      reportTag: 'Citizen Action',
+      reportTitle: 'Report a Garbage Issue',
+      reportSubtitle: 'Spot an overflowing bin or illegal dumping in Jabalpur? Submit a report to generate a tracking ID and update the live dashboard.',
+      labelName: 'Your Name',
+      labelLocation: 'Jabalpur Area / Ward *',
+      labelLandmark: 'Street / Landmark *',
+      labelCategory: 'Waste Category *',
+      labelSeverity: 'Urgency Level',
+      sevHigh: 'High (Overflowing / Blocking Road)',
+      sevMed: 'Moderate (Needs Scheduled Pickup)',
+      labelDescription: 'Problem Description *',
+      labelPhoto: 'Upload Photograph (Optional)',
+      uploadHint: 'Click to select an image (JPG, PNG)',
+      btnSubmitReport: 'Submit Garbage Report (+50 Eco Points)',
+      confirmTitle: 'Complaint Registered!',
+      confirmSub: 'Thank you for helping keep Jabalpur clean. Your complaint has been saved locally and added to the Dashboard & Hotspot Map.',
+      ticketLabel: 'Generated Complaint ID',
+      btnCopyId: 'Copy ID',
+      howItWorksTitle: 'What happens after you report?',
+      step1Title: 'Instant Ticket & Geo-Tag',
+      step1Desc: 'A unique SWC-JBP ID is generated and pinned onto the Jabalpur Hotspot Map.',
+      step2Title: 'Dashboard & Zone Routing',
+      step2Desc: 'Dashboard metrics update immediately and assign the nearest Jabalpur collection vehicle.',
+      step3Title: 'Earn Civic Eco Points',
+      step3Desc: 'You receive +50 Eco Points toward Jabalpur Recycling Rewards badges!',
+      schedTag: 'Door-to-Door Timings',
+      schedTitle: 'Jabalpur Waste Collection Schedule',
+      schedSubtitle: 'Sample daily and weekly collection timings for segregated wet, dry, and e-waste vans across Jabalpur.',
+      schedSearchPlaceholder: 'Filter by Jabalpur area (e.g., Civil Lines, Sadar, Gorakhpur)...',
+      schedFilterAll: 'All Collection Types',
+      schedFilterDaily: 'Wet & Dry Daily',
+      schedFilterEwaste: 'E-Waste & Hazardous',
+      thArea: 'Jabalpur Area / Ward',
+      thDays: 'Collection Days',
+      thTime: 'Time Slot',
+      thType: 'Waste Stream',
+      thVehicle: 'Vehicle / Route (Demo)',
+      rewardsTag: 'Gamified Sustainability',
+      rewardsTitle: 'Recycling Rewards & Eco-Badges',
+      rewardsSubtitle: 'Log your daily green habits to earn Eco Points, unlock Jabalpur sustainability badges, and climb the ward leaderboard.',
+      yourEcoScore: 'Your Citizen Eco Score',
+      ptsUnit: 'Eco Points',
+      logActionTitle: 'Log Eco-Action (Demo Interactive)',
+      actCompost: 'Composted Wet Waste',
+      actDry: 'Recycled Plastic / Paper',
+      actEwaste: 'Safe E-Waste Drop-off',
+      actBag: 'Zero-Plastic Shopping',
+      badgesTitle: 'Unlockable Eco Badges',
+      badgesSub: 'Earn points via recycling actions and garbage reporting',
+      badge1Name: 'Green Rookie',
+      badge2Name: 'Narmada Guardian',
+      badge3Name: 'Zero-Waste Champion',
+      badge4Name: 'Jabalpur Eco-Hero',
+      leaderboardTitle: 'Top Clean Zones Leaderboard (Demo)',
+      aboutTag: 'Our Mission',
+      aboutTitle: 'About Project Swachh',
+      aboutSubtitle: 'A student-led environmental technology initiative designed to modernize urban sanitation in Jabalpur, Madhya Pradesh.',
+      purposeTitle: 'Project Purpose',
+      purposeDesc: 'Project Swachh bridges the gap between Jabalpur residents and municipal sanitation teams through transparent data, accessible waste education, and real-time community reporting.',
+      problemTitle: 'Problem Statement',
+      problemDesc: 'Rapid urbanization in Jabalpur leads to overflowing roadside bins, mixed wet-and-dry waste that prevents recycling, delayed complaint resolution, and pollution near sensitive zones like Narmada Ghats.',
+      solutionTitle: 'Proposed Solution',
+      solutionDesc: 'An all-in-one digital platform combining instant geo-tagged citizen reporting, interactive hotspot analytics, clear 4-bin segregation guides, area collection schedules, and motivating recycling rewards.',
+      contactTag: 'Get In Touch',
+      contactTitle: 'Contact Project Swachh',
+      contactSubtitle: 'Have suggestions, want to volunteer for a Jabalpur cleanliness drive, or need project details? Reach out below.',
+      contactInfoTitle: 'Project & Civic Helpdesk (Demo)',
+      contactInfoDesc: 'Connecting schools, colleges, RWAs, and citizens across Jabalpur for a cleaner tomorrow.',
+      contactLocLabel: 'Location',
+      contactEmailLabel: 'Email',
+      contactPhoneLabel: 'Swachhata Helpline (Demo)',
+      contactFormName: 'Full Name *',
+      contactFormEmail: 'Email Address *',
+      contactFormSubject: 'Topic *',
+      contactFormMsg: 'Message *',
+      btnSendMessage: 'Send Message',
+      footerQuickLinks: 'Quick Links',
+      footerCitizen: 'Citizen Tools',
+      backToTop: 'Back to top ↑'
+    },
+    hi: {
+      brandCity: 'जबलपुर, म.प्र.',
+      navHome: 'होम',
+      navDashboard: 'डैशबोर्ड',
+      navClassification: 'कचरा गाइड',
+      navMap: 'हॉटस्पॉट मैप',
+      navReport: 'शिकायत करें',
+      navSchedule: 'समय-सारणी',
+      navRewards: 'रिवॉर्ड्स',
+      navAbout: 'हमारे बारे में',
+      navContact: 'संपर्क',
+      searchPlaceholder: 'जबलपुर के क्षेत्र, कचरे के प्रकार (बैटरी, प्लास्टिक), समय-सारणी या शिकायत आईडी खोजें...',
+      searchHint: 'खोजें: "Vijay Nagar", "E-Waste", "Wet Waste", "Russel Chowk", या "SWC"',
+      heroBadge: 'स्मार्ट कचरा प्रबंधन पहल • जबलपुर, मध्य प्रदेश',
+      heroTitlePrefix: 'प्रोजेक्ट स्वच्छ',
+      heroTagline: '"स्वच्छ जबलपुर, हरित कल।"',
+      heroDesc: 'स्मार्ट कचरा ट्रैकिंग, त्वरित शिकायत प्रणाली, वैज्ञानिक पृथक्करण गाइड और रीसाइक्लिंग रिवॉर्ड्स के माध्यम से जबलपुर के नागरिकों को सशक्त बनाना—माँ नर्मदा के तट पर एक स्वच्छ संस्कारधानी का निर्माण।',
+      btnExploreDashboard: 'डैशबोर्ड देखें',
+      btnReportGarbage: 'कचरा रिपोर्ट करें',
+      heroStat1: 'समाधान दर (डेमो)',
+      heroStat2: 'पुनर्चक्रित कचरा (डेमो)',
+      heroStat3: 'जबलपुर क्षेत्र शामिल',
+      heroVisualChip: 'नागरिक स्वच्छता केंद्र',
+      heroVisualActive: 'सक्रिय • जबलपुर',
+      heroRecycleLabel: 'रीसाइक्लिंग लक्ष्य',
+      wetWasteShort: 'गीला कचरा',
+      dryWasteShort: 'सूखा कचरा',
+      hazWasteShort: 'खतरनाक कचरा',
+      eWasteShort: 'ई-कचरा',
+      heroCompostNote: 'जैविक खाद में परिवर्तित',
+      heroRecycleNote: 'MRF केंद्र में पुनर्चक्रण',
+      heroSafeNote: 'सुरक्षित वैज्ञानिक निपटान',
+      dashTag: 'विश्लेषण एवं प्रभाव',
+      dashTitle: 'जबलपुर कचरा प्रबंधन डैशबोर्ड',
+      dashSubtitle: 'जबलपुर में नागरिक शिकायतों, कचरा संग्रहण और रीसाइक्लिंग प्रगति का लाइव डेमो सिमुलेशन।',
+      demoBanner: 'प्रदर्शन डेटा (Demo Data): शुरुआती आँकड़े प्रोजेक्ट प्रस्तुति के लिए हैं। फॉर्म से दर्ज नई शिकायतें localStorage के माध्यम से डैशबोर्ड को तुरंत अपडेट करती हैं।',
+      kpiTotal: 'कुल शिकायतें (डेमो)',
+      kpiResolved: 'सुलझाई गई शिकायतें (डेमो)',
+      kpiPending: 'लंबित शिकायतें (डेमो)',
+      kpiCollected: 'एकत्रित कचरा (डेमो)',
+      kpiUpdatesLive: 'नई रिपोर्ट के साथ अपडेट होता है',
+      kpiInQueue: 'वार्ड टीम को सौंपा गया',
+      chartWeeklyTitle: 'साप्ताहिक एकत्रित बनाम रीसाइकल कचरा (किग्रा)',
+      chartDemoSub: 'प्रदर्शन डेटा • जबलपुर के पिछले 7 दिन',
+      badgeDemo: 'डेमो डेटा',
+      legendCollected: 'एकत्रित (किग्रा)',
+      legendRecycled: 'रीसाइकल / खाद (किग्रा)',
+      chartMixTitle: 'कचरा श्रेणी विभाजन',
+      chartMixSub: 'श्रेणी के अनुसार प्रदर्शन अनुपात',
+      badgeUpdated: 'लाइव सिंक',
+      recycleProgressTitle: 'वार्ड रीसाइक्लिंग प्रगति (डेमो)',
+      recycleProgressSub: 'जबलपुर के प्रमुख क्षेत्रों के मासिक लक्ष्य',
+      recentReportsTitle: 'हाल की नागरिक शिकायतें',
+      recentReportsSub: 'ब्राउज़र में सुरक्षित • स्थिति बदलने के लिए बटन दबाएं',
+      btnResetDemo: 'डेमो रीसेट करें',
+      wasteTag: 'कचरा पृथक्करण गाइड',
+      wasteTitle: 'कचरा वर्गीकरण एवं निपटान गाइड',
+      wasteSubtitle: 'घर पर ही कचरे को अलग-अलग करने से जबलपुर की सड़कें स्वच्छ रहती हैं और रीसाइक्लिंग दोगुनी होती है।',
+      wasteSearchPlaceholder: 'कोई वस्तु लिखें (जैसे: banana peel, plastic, battery)...',
+      filterAll: 'सभी',
+      greenBin: 'हरा डस्टबिन',
+      blueBin: 'नीला डस्टबिन',
+      redBin: 'लाल डस्टबिन',
+      ewasteBin: 'विशेष ई-बिन',
+      wetTitle: 'गीला / जैविक कचरा',
+      wetDesc: 'रसोई और बगीचे का कचरा जो प्राकृतिक रूप से सड़कर खाद या बायोगैस बन सकता है।',
+      dryTitle: 'सूखा / पुनर्चक्रण योग्य कचरा',
+      dryDesc: 'साफ सामग्री जिसे MRF केंद्र में छांटकर दोबारा उपयोग और रीसाइकल किया जा सकता है।',
+      hazTitle: 'घरेलू खतरनाक कचरा',
+      hazDesc: 'विषाक्त या संक्रामक सामग्री जो सफाईकर्मियों और पर्यावरण को नुकसान पहुंचा सकती है।',
+      ewasteTitle: 'इलेक्ट्रॉनिक कचरा (ई-कचरा)',
+      ewasteDesc: 'खराब इलेक्ट्रॉनिक उपकरण जिनमें हानिकारक धातुएं और पुन: प्राप्त होने वाले तत्व होते हैं।',
+      examplesLabel: 'उदाहरण:',
+      disposalLabel: 'निपटान निर्देश:',
+      mapTag: 'क्षेत्रीय निगरानी',
+      mapTitle: 'जबलपुर कचरा हॉटस्पॉट मैप (सिमुलेटेड)',
+      mapSubtitle: 'जबलपुर के प्रमुख हॉटस्पॉट, नर्मदा घाट क्षेत्र और स्वच्छ किए गए स्थानों का इंटरैक्टिव सिमुलेटेड मानचित्र।',
+      mapFilterAll: 'सभी स्थान',
+      mapFilterCritical: 'अति संवेदनशील',
+      mapFilterModerate: 'मध्यम',
+      mapFilterCleared: 'स्वच्छ क्षेत्र',
+      mapSimBadge: 'सिमुलेटेड वेक्टर मैप • जबलपुर',
+      legendCritical: 'तत्काल सफाई आवश्यक',
+      legendModerate: 'प्रक्रिया में / मध्यम',
+      legendCleared: 'स्वच्छ किया गया',
+      reportTag: 'नागरिक पहल',
+      reportTitle: 'कचरा समस्या की शिकायत करें',
+      reportSubtitle: 'जबलपुर में कहीं भरा हुआ डस्टबिन या गंदगी देखें? रिपोर्ट दर्ज करें, ट्रैकिंग आईडी पाएं और डैशबोर्ड अपडेट करें।',
+      labelName: 'आपका नाम',
+      labelLocation: 'जबलपुर क्षेत्र / वार्ड *',
+      labelLandmark: 'गली / लैंडमार्क *',
+      labelCategory: 'कचरे की श्रेणी *',
+      labelSeverity: 'गंभीरता स्तर',
+      sevHigh: 'उच्च (ओवरफ्लो / मार्ग अवरुद्ध)',
+      sevMed: 'मध्यम (नियमित पिकअप आवश्यक)',
+      labelDescription: 'समस्या का विवरण *',
+      labelPhoto: 'फ़ोटो अपलोड करें (वैकल्पिक)',
+      uploadHint: 'फ़ोटो चुनने के लिए क्लिक करें (JPG, PNG)',
+      btnSubmitReport: 'शिकायत दर्ज करें (+50 इको पॉइंट्स)',
+      confirmTitle: 'शिकायत सफलतापूर्वक दर्ज!',
+      confirmSub: 'जबलपुर को स्वच्छ रखने में योगदान के लिए धन्यवाद। आपकी शिकायत स्थानीय रूप से सहेजी गई है।',
+      ticketLabel: 'जनरेट की गई शिकायत आईडी',
+      btnCopyId: 'आईडी कॉपी करें',
+      howItWorksTitle: 'रिपोर्ट करने के बाद क्या होता है?',
+      step1Title: 'तुरंत टिकट और मैप पिन',
+      step1Desc: 'एक यूनिक SWC-JBP आईडी बनती है और जबलपुर हॉटस्पॉट मैप पर जुड़ती है।',
+      step2Title: 'डैशबोर्ड और वाहन आवंटन',
+      step2Desc: 'डैशबोर्ड के आंकड़े तुरंत अपडेट होते हैं और नजदीकी स्वच्छता वाहन को सूचित किया जाता है।',
+      step3Title: 'इको पॉइंट्स प्राप्त करें',
+      step3Desc: 'आपको जबलपुर रीसाइक्लिंग रिवॉर्ड्स के लिए +50 इको पॉइंट्स मिलते हैं!',
+      schedTag: 'डोर-टू-डोर समय',
+      schedTitle: 'जबलपुर कचरा संग्रहण समय-सारणी',
+      schedSubtitle: 'जबलपुर के विभिन्न क्षेत्रों में गीले, सूखे और ई-कचरा वाहनों का सैंपल समय।',
+      schedSearchPlaceholder: 'जबलपुर क्षेत्र से खोजें (जैसे: Civil Lines, Sadar)...',
+      schedFilterAll: 'सभी संग्रहण प्रकार',
+      schedFilterDaily: 'दैनिक गीला और सूखा',
+      schedFilterEwaste: 'ई-कचरा एवं खतरनाक',
+      thArea: 'जबलपुर क्षेत्र / वार्ड',
+      thDays: 'संग्रहण दिवस',
+      thTime: 'समय',
+      thType: 'कचरा श्रेणी',
+      thVehicle: 'वाहन / रूट (डेमो)',
+      rewardsTag: 'प्रेरक स्वच्छता',
+      rewardsTitle: 'रीसाइक्लिंग रिवॉर्ड्स एवं बैज',
+      rewardsSubtitle: 'हरित आदतें दर्ज करें, इको पॉइंट्स कमाएं और जबलपुर के स्वच्छता बैज अनलॉक करें।',
+      yourEcoScore: 'आपका नागरिक इको स्कोर',
+      ptsUnit: 'इको पॉइंट्स',
+      logActionTitle: 'इको-कार्य दर्ज करें (डेमो)',
+      actCompost: 'गीले कचरे से खाद बनाई',
+      actDry: 'प्लास्टिक / कागज रीसाइकल किया',
+      actEwaste: 'सुरक्षित ई-कचरा जमा किया',
+      actBag: 'कपड़े के थैले का उपयोग',
+      badgesTitle: 'अनलॉक करने योग्य इको बैज',
+      badgesSub: 'रीसाइक्लिंग और शिकायत दर्ज करके पॉइंट्स कमाएं',
+      badge1Name: 'ग्रीन रूकी',
+      badge2Name: 'नर्मदा रक्षक',
+      badge3Name: 'जीरो-वेस्ट चैंपियन',
+      badge4Name: 'जबलपुर इको-हीरो',
+      leaderboardTitle: 'शीर्ष स्वच्छ क्षेत्र लीडरबोर्ड (डेमो)',
+      aboutTag: 'हमारा उद्देश्य',
+      aboutTitle: 'प्रोजेक्ट स्वच्छ के बारे में',
+      aboutSubtitle: 'जबलपुर, मध्य प्रदेश में शहरी स्वच्छता को आधुनिक बनाने के लिए एक पर्यावरण-तकनीकी पहल।',
+      purposeTitle: 'परियोजना का उद्देश्य',
+      purposeDesc: 'प्रोजेक्ट स्वच्छ पारदर्शी डेटा, कचरा शिक्षा और त्वरित नागरिक रिपोर्टिंग के माध्यम से नागरिकों और स्वच्छता टीमों को जोड़ता है।',
+      problemTitle: 'समस्या कथन',
+      problemDesc: 'शहरीकरण के कारण सड़क किनारे ओवरफ्लो होते डस्टबिन, गीले-सूखे कचरे का मिश्रण और नर्मदा घाटों के पास गंदगी जैसी चुनौतियाँ बढ़ती हैं।',
+      solutionTitle: 'प्रस्तावित समाधान',
+      solutionDesc: 'एक एकीकृत डिजिटल प्लेटफॉर्म जहाँ नागरिक तुरंत रिपोर्ट दर्ज कर सकते हैं, हॉटस्पॉट देख सकते हैं, कचरा पृथक्करण सीख सकते हैं और रिवॉर्ड पा सकते हैं।',
+      contactTag: 'संपर्क करें',
+      contactTitle: 'प्रोजेक्ट स्वच्छ से जुड़ें',
+      contactSubtitle: 'सुझाव देने या जबलपुर स्वच्छता अभियान में स्वयंसेवक बनने के लिए नीचे संदेश भेजें।',
+      contactInfoTitle: 'प्रोजेक्ट एवं नागरिक सहायता (डेमो)',
+      contactInfoDesc: 'स्वच्छ कल के लिए जबलपुर के स्कूलों, कॉलेजों और नागरिकों को जोड़ना।',
+      contactLocLabel: 'स्थान',
+      contactEmailLabel: 'ईमेल',
+      contactPhoneLabel: 'स्वच्छता हेल्पलाइन (डेमो)',
+      contactFormName: 'पूरा नाम *',
+      contactFormEmail: 'ईमेल पता *',
+      contactFormSubject: 'विषय *',
+      contactFormMsg: 'संदेश *',
+      btnSendMessage: 'संदेश भेजें',
+      footerQuickLinks: 'त्वरित लिंक',
+      footerCitizen: 'नागरिक उपकरण',
+      backToTop: 'ऊपर जाएं ↑'
+    }
+  };
+
+  // -----------------------------
+  // STATE MANAGEMENT
+  // -----------------------------
+  let state = {
+    lang: 'en',
+    complaints: [],
+    points: 120,
+    selectedMapFilter: 'all',
+    selectedHotspotId: 'HS-01',
+    uploadedPhotoData: null
+  };
+
+  function loadState() {
+    try {
+      const savedLang = localStorage.getItem(STORAGE_KEYS.lang);
+      if (savedLang === 'en' || savedLang === 'hi') {
+        state.lang = savedLang;
+      }
+
+      const savedComplaints = localStorage.getItem(STORAGE_KEYS.complaints);
+      if (savedComplaints) {
+        const parsed = JSON.parse(savedComplaints);
+        if (Array.isArray(parsed)) state.complaints = parsed;
+      } else {
+        state.complaints = [...SEED_COMPLAINTS];
+        saveComplaints();
+      }
+
+      const savedPoints = localStorage.getItem(STORAGE_KEYS.points);
+      if (savedPoints !== null && !Number.isNaN(Number(savedPoints))) {
+        state.points = Number(savedPoints);
+      } else {
+        savePoints();
+      }
+    } catch (err) {
+      state.complaints = [...SEED_COMPLAINTS];
+    }
+  }
+
+  function saveComplaints() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.complaints, JSON.stringify(state.complaints));
+    } catch (err) {
+      showToast('Browser storage is full. Older photos were skipped.');
+    }
+  }
+
+  function savePoints() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.points, String(state.points));
+    } catch (err) {
+      // Ignore storage errors
+    }
+  }
+
+  // -----------------------------
+  // TOAST NOTIFICATIONS
+  // -----------------------------
+  function showToast(message) {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(8px)';
+      setTimeout(() => toast.remove(), 250);
+    }, 3400);
+  }
+
+  // -----------------------------
+  // LANGUAGE TOGGLE (EN / HI)
+  // -----------------------------
+  function applyLanguage(lang) {
+    state.lang = lang;
+    try {
+      localStorage.setItem(STORAGE_KEYS.lang, lang);
+    } catch (e) {}
+
+    const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) {
+        el.textContent = dict[key];
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key]) {
+        el.setAttribute('placeholder', dict[key]);
+      }
+    });
+
+    const langLabel = document.getElementById('lang-label');
+    if (langLabel) {
+      langLabel.textContent = lang === 'en' ? 'EN / हिं' : 'हिं / EN';
+    }
+  }
+
+  // -----------------------------
+  // NAVIGATION & SCROLL REVEAL
+  // -----------------------------
+  function initNavigation() {
+    const header = document.getElementById('site-header');
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section[id]');
+
+    window.addEventListener('scroll', () => {
+      if (header) {
+        header.classList.toggle('scrolled', window.scrollY > 12);
+      }
+      // Active nav highlight
+      let current = 'home';
+      sections.forEach((sec) => {
+        const top = sec.offsetTop - 130;
+        if (window.scrollY >= top) {
+          current = sec.getAttribute('id');
+        }
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    });
+
+    if (mobileBtn && mobileNav) {
+      mobileBtn.addEventListener('click', () => {
+        const open = mobileNav.classList.toggle('open');
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      });
+      mobileNav.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => {
+          mobileNav.classList.remove('open');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('visible'));
+    }
+  }
+
+  // -----------------------------
+  // DASHBOARD METRICS & CHARTS
+  // -----------------------------
+  function computeMetrics() {
+    const userSubmitted = state.complaints.length;
+    const userResolved = state.complaints.filter((c) => c.status === 'resolved').length;
+    const userPending = userSubmitted - userResolved;
+
+    // Combine baseline demonstration totals with live localStorage submissions beyond the 4 seed items
+    const extraComplaints = Math.max(0, userSubmitted - SEED_COMPLAINTS.length);
+    const seedResolved = SEED_COMPLAINTS.filter((c) => c.status === 'resolved').length;
+    const extraResolved = userResolved - seedResolved;
+
+    const total = BASELINE_DEMO.totalComplaints + extraComplaints;
+    const resolved = Math.max(0, BASELINE_DEMO.resolvedComplaints + extraResolved);
+    const pending = Math.max(0, total - resolved);
+    const rate = total > 0 ? Math.round((resolved / total) * 100) : 0;
+
+    // Slight demo increment for resolved waste
+    const collectedKg = BASELINE_DEMO.wasteCollectedKg + extraResolved * 35;
+    const recycledKg = BASELINE_DEMO.recycledKg + extraResolved * 24;
+    const recyclePct = ((recycledKg / collectedKg) * 100).toFixed(1);
+
+    return { total, resolved, pending, rate, collectedKg, recycledKg, recyclePct, userPending };
+  }
+
+  function updateDashboard() {
+    const m = computeMetrics();
+
+    setText('stat-total-complaints', m.total.toLocaleString());
+    setText('stat-resolved-complaints', m.resolved.toLocaleString());
+    setText('stat-pending-complaints', m.pending.toLocaleString());
+    setText('stat-resolution-rate', `${m.rate}% cleared`);
+    setText('stat-waste-collected', `${m.collectedKg.toLocaleString()} kg`);
+    setText('stat-recycling-pct', `${m.recyclePct}% recycled/composted`);
+
+    // Update Hero live stats too
+    setText('hero-resolved-rate', `${m.rate}%`);
+    setText('hero-recycle-pct', `${Math.round(Number(m.recyclePct))}%`);
+
+    renderComplaintsFeed();
+    drawWeeklyChart();
+    drawMixChart();
+  }
+
+  function renderComplaintsFeed() {
+    const feed = document.getElementById('complaints-feed');
+    if (!feed) return;
+    feed.innerHTML = '';
+
+    if (state.complaints.length === 0) {
+      feed.innerHTML = '<p class="card-sub">No complaints recorded yet.</p>';
+      return;
+    }
+
+    state.complaints.forEach((item) => {
+      const row = document.createElement('div');
+      row.className = 'complaint-row';
+      row.innerHTML = `
+        <div class="complaint-row-info">
+          <strong>${escapeHtml(item.id)} • ${escapeHtml(item.area)}</strong>
+          <small>${escapeHtml(item.category)} — ${escapeHtml(item.landmark)} (${escapeHtml(item.date)})</small>
+        </div>
+        <button type="button" class="status-toggle-btn ${item.status === 'resolved' ? 'resolved' : 'pending'}" data-id="${escapeHtml(item.id)}" title="Click to toggle status (Demo)">
+          ${item.status === 'resolved' ? '✓ Resolved' : '⏳ Pending'}
+        </button>
+      `;
+      feed.appendChild(row);
+    });
+
+    feed.querySelectorAll('.status-toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        const target = state.complaints.find((c) => c.id === id);
+        if (!target) return;
+        target.status = target.status === 'resolved' ? 'pending' : 'resolved';
+        saveComplaints();
+        updateDashboard();
+        renderHotspotMap();
+        showToast(
+          target.status === 'resolved'
+            ? `Demo: ${target.id} marked as Resolved!`
+            : `Demo: ${target.id} reopened as Pending.`
+        );
+      });
+    });
+  }
+
+  // Custom HiDPI Canvas Bar Chart (Zero external dependencies)
+  function drawWeeklyChart() {
+    const canvas = document.getElementById('weeklyChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const width = Math.max(300, rect.width);
+    const height = 250;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.scale(dpr, dpr);
+
+    ctx.clearRect(0, 0, width, height);
+
+    const data = BASELINE_DEMO.weeklyData;
+    const padLeft = 48;
+    const padRight = 16;
+    const padTop = 18;
+    const padBottom = 34;
+    const chartW = width - padLeft - padRight;
+    const chartH = height - padTop - padBottom;
+    const maxVal = 8500;
+
+    // Gridlines & Y labels
+    ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+    ctx.fillStyle = '#52635a';
+    ctx.strokeStyle = '#e6decb';
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 4; i++) {
+      const val = (maxVal / 4) * i;
+      const y = padTop + chartH - (val / maxVal) * chartH;
+      ctx.beginPath();
+      ctx.moveTo(padLeft, y);
+      ctx.lineTo(width - padRight, y);
+      ctx.stroke();
+      ctx.textAlign = 'right';
+      ctx.fillText(`${Math.round(val / 1000 * 10) / 10}t`, padLeft - 8, y + 4);
+    }
+
+    // Bars
+    const groupW = chartW / data.length;
+    const barW = Math.min(20, groupW * 0.28);
+
+    data.forEach((d, idx) => {
+      const centerX = padLeft + groupW * idx + groupW / 2;
+      const h1 = (d.collected / maxVal) * chartH;
+      const h2 = (d.recycled / maxVal) * chartH;
+
+      // Collected bar
+      ctx.fillStyle = '#1B4332';
+      roundRect(ctx, centerX - barW - 2, padTop + chartH - h1, barW, h1, 4);
+
+      // Recycled bar
+      ctx.fillStyle = '#52B788';
+      roundRect(ctx, centerX + 2, padTop + chartH - h2, barW, h2, 4);
+
+      // X-axis label
+      ctx.fillStyle = '#52635a';
+      ctx.textAlign = 'center';
+      ctx.fillText(d.day, centerX, height - 10);
+    });
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    const radius = Math.min(r, h / 2, w / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.lineTo(x + w - radius, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+    ctx.lineTo(x + w, y + h);
+    ctx.lineTo(x, y + h);
+    ctx.lineTo(x, y + radius);
+    ctx.quadraticCurveTo(x, y, x + radius, y);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Custom HiDPI Canvas Doughnut Chart
+  function drawMixChart() {
+    const canvas = document.getElementById('mixChart');
+    const legendEl = document.getElementById('mix-legend');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const size = 210;
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
+    canvas.style.width = `${size}px`;
+    canvas.style.height = `${size}px`;
+    ctx.scale(dpr, dpr);
+
+    ctx.clearRect(0, 0, size, size);
+
+    const mix = BASELINE_DEMO.wasteMix;
+    const cx = size / 2;
+    const cy = size / 2;
+    const radius = 78;
+    const innerRadius = 48;
+    let startAngle = -Math.PI / 2;
+
+    mix.forEach((seg) => {
+      const sliceAngle = (seg.pct / 100) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, startAngle, startAngle + sliceAngle);
+      ctx.arc(cx, cy, innerRadius, startAngle + sliceAngle, startAngle, true);
+      ctx.closePath();
+      ctx.fillStyle = seg.color;
+      ctx.fill();
+      startAngle += sliceAngle;
+    });
+
+    // Center label
+    ctx.fillStyle = '#143628';
+    ctx.font = '800 18px "Outfit", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('100%', cx, cy + 2);
+    ctx.fillStyle = '#52635a';
+    ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Segregated', cx, cy + 18);
+
+    if (legendEl) {
+      legendEl.innerHTML = mix
+        .map(
+          (seg) => `
+          <div class="mix-legend-item">
+            <span class="mix-legend-left">
+              <span class="mix-swatch" style="background:${seg.color}"></span>
+              ${escapeHtml(seg.label)}
+            </span>
+            <strong>${seg.pct}%</strong>
+          </div>`
+        )
+        .join('');
+    }
+  }
+
+  // -----------------------------
+  // WASTE CLASSIFICATION FILTER
+  // -----------------------------
+  function initWasteGuide() {
+    const searchInput = document.getElementById('waste-guide-search');
+    const pills = document.querySelectorAll('[data-waste-filter]');
+    const cards = document.querySelectorAll('.waste-card');
+    let activeCategory = 'all';
+
+    function filterWasteCards() {
+      const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+        const text = card.textContent.toLowerCase();
+
+        const matchesCat = activeCategory === 'all' || cat === activeCategory;
+        const matchesSearch = !query || keywords.includes(query) || text.includes(query);
+        card.classList.toggle('hidden', !(matchesCat && matchesSearch));
+      });
+    }
+
+    pills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.getAttribute('data-waste-filter');
+        filterWasteCards();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', filterWasteCards);
+    }
+  }
+
+  // -----------------------------
+  // SIMULATED JABALPUR HOTSPOT MAP
+  // -----------------------------
+  function getAllHotspots() {
+    // Combine base hotspots with user-submitted complaints mapped to Jabalpur coordinates
+    const dynamicHotspots = state.complaints.slice(0, 8).map((c, idx) => {
+      const coords = AREA_COORDS[c.area] || { x: 45, y: 45 };
+      const offset = (idx % 3) * 1.6;
+      return {
+        id: c.id,
+        area: c.area,
+        title: `${c.area} (${c.landmark})`,
+        status: c.status === 'resolved' ? 'cleared' : c.severity === 'moderate' ? 'moderate' : 'critical',
+        wasteType: c.category,
+        updated: `Reported ${c.date}`,
+        notes: c.description,
+        isCitizenReport: true,
+        x: Math.min(92, coords.x + offset),
+        y: Math.min(90, coords.y + offset)
+      };
+    });
+
+    return [...BASE_HOTSPOTS, ...dynamicHotspots];
+  }
+
+  function renderHotspotMap() {
+    const layer = document.getElementById('map-markers-layer');
+    if (!layer) return;
+
+    const allSpots = getAllHotspots();
+    const filtered = allSpots.filter(
+      (s) => state.selectedMapFilter === 'all' || s.status === state.selectedMapFilter
+    );
+
+    layer.innerHTML = '';
+    filtered.forEach((spot) => {
+      const pin = document.createElement('button');
+      pin.type = 'button';
+      pin.className = `map-pin ${spot.status} ${spot.id === state.selectedHotspotId ? 'selected' : ''}`;
+      pin.style.left = `${spot.x}%`;
+      pin.style.top = `${spot.y}%`;
+      pin.setAttribute('aria-label', `${spot.title} - ${spot.status}`);
+      pin.title = `${spot.title} (${spot.status.toUpperCase()})`;
+
+      pin.addEventListener('click', () => {
+        state.selectedHotspotId = spot.id;
+        renderHotspotMap();
+        renderHotspotDetail(spot);
+      });
+
+      layer.appendChild(pin);
+    });
+
+    const activeSpot =
+      filtered.find((s) => s.id === state.selectedHotspotId) || filtered[0] || allSpots[0];
+    if (activeSpot) {
+      state.selectedHotspotId = activeSpot.id;
+      renderHotspotDetail(activeSpot);
+    }
+  }
+
+  function renderHotspotDetail(spot) {
+    const container = document.getElementById('hotspot-detail-content');
+    if (!container || !spot) return;
+
+    const statusText =
+      spot.status === 'critical'
+        ? 'Critical Priority'
+        : spot.status === 'moderate'
+        ? 'Moderate / Queued'
+        : 'Cleared Zone';
+
+    container.innerHTML = `
+      <div>
+        <span class="hotspot-status-pill ${spot.status}">${statusText}</span>
+        <h3>${escapeHtml(spot.title)}</h3>
+        <p>${escapeHtml(spot.notes)}</p>
+        <div class="hotspot-meta-list">
+          <div><strong>Zone:</strong> ${escapeHtml(spot.area)}, Jabalpur</div>
+          <div><strong>Waste Type:</strong> ${escapeHtml(spot.wasteType)}</div>
+          <div><strong>Last Update:</strong> ${escapeHtml(spot.updated)}</div>
+          <div><strong>Reference ID:</strong> ${escapeHtml(spot.id)}</div>
+        </div>
+      </div>
+      <div class="hotspot-actions">
+        <a href="#report" class="btn btn-sm btn-primary" data-prefill-area="${escapeHtml(spot.area)}">Report Here</a>
+        ${
+          spot.isCitizenReport
+            ? `<button type="button" class="btn btn-sm btn-outline" id="map-toggle-resolve" data-cid="${escapeHtml(spot.id)}">
+                ${spot.status === 'cleared' ? 'Reopen Demo Ticket' : 'Mark Resolved (Demo)'}
+              </button>`
+            : ''
+        }
+      </div>
+    `;
+
+    const prefillBtn = container.querySelector('[data-prefill-area]');
+    if (prefillBtn) {
+      prefillBtn.addEventListener('click', () => {
+        const select = document.getElementById('report-location');
+        if (select) select.value = spot.area;
+      });
+    }
+
+    const resolveBtn = document.getElementById('map-toggle-resolve');
+    if (resolveBtn) {
+      resolveBtn.addEventListener('click', () => {
+        const cid = resolveBtn.getAttribute('data-cid');
+        const target = state.complaints.find((c) => c.id === cid);
+        if (!target) return;
+        target.status = target.status === 'resolved' ? 'pending' : 'resolved';
+        saveComplaints();
+        updateDashboard();
+        renderHotspotMap();
+        showToast(`Updated ${cid} status on Map & Dashboard!`);. 
+      });
+    }
+  }
+
+  function initMapFilters() {
+    const pills = document.querySelectorAll('[data-map-filter]');
+    pills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        state.selectedMapFilter = btn.getAttribute('data-map-filter');
+        renderHotspotMap();
+      });
+    });
+  }
+
+  // -----------------------------
+  // REPORT GARBAGE FORM & PHOTO COMPRESSION
+  // -----------------------------
+  function compressImage(file, maxWidth = 380) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.72));
+        };
+        img.onerror = () => resolve(null);
+        img.src = e.target.result;
+      };
+      reader.onerror = () => resolve(null);
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function initReportForm() {
+    const form = document.getElementById('report-form');
+    const photoInput = document.getElementById('report-photo');
+    const previewWrap = document.getElementById('photo-preview-wrap');
+    const previewImg = document.getElementById('photo-preview-img');
+    const placeholder = document.getElementById('upload-placeholder');
+    const removePhotoBtn = document.getElementById('remove-photo-btn');
+    const confirmCard = document.getElementById('report-confirmation');
+    const copyIdBtn = document.getElementById('copy-id-btn');
+
+    if (photoInput) {
+      photoInput.addEventListener('change', async () => {
+        const file = photoInput.files && photoInput.files[0];
+        if (!file) return;
+        const compressed = await compressImage(file);
+        if (compressed) {
+          state.uploadedPhotoData = compressed;
+          previewImg.src = compressed;
+          previewWrap.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+        }
+      });
+    }
+
+    if (removePhotoBtn) {
+      removePhotoBtn.addEventListener('click', () => {
+        state.uploadedPhotoData = null;
+        if (photoInput) photoInput.value = '';
+        previewWrap.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      });
+    }
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('reporter-name').value.trim() || 'Jabalpur Citizen';
+        const area = document.getElementById('report-location').value;
+        const landmark = document.getElementById('report-landmark').value.trim();
+        const category = document.getElementById('report-category').value;
+        const severityEl = form.querySelector('input[name="severity"]:checked');
+        const severity = severityEl ? severityEl.value : 'critical';
+        const description = document.getElementById('report-description').value.trim();
+
+        if (!area || !landmark || !description) {
+          showToast('Please select a Jabalpur area, enter a landmark, and describe the issue.');
+          return;
+        }
+
+        const randomNum = Math.floor(1000 + Math.random() * 9000);
+        const complaintId = `SWC-JBP-2026-${randomNum}`;
+        const today = new Date().toISOString().split('T')[0];
+
+        const newComplaint = {
+          id: complaintId,
+          name,
+          area,
+          landmark,
+          category,
+          severity,
+          description,
+          status: 'pending',
+          date: today,
+          photo: state.uploadedPhotoData
+        };
+
+        state.complaints.unshift(newComplaint);
+        saveComplaints();
+
+        // Award +50 Eco Points
+        addEcoPoints(50, 'Reported Garbage Hotspot');
+
+        // Show Confirmation Card
+        setText('generated-complaint-id', complaintId);
+        const metaEl = document.getElementById('ticket-meta');
+        if (metaEl) {
+          metaEl.innerHTML = `<strong>${escapeHtml(area)}</strong> • ${escapeHtml(landmark)}<br/>Category: ${escapeHtml(category)}`;
+        }
+        if (confirmCard) {
+          confirmCard.classList.remove('hidden');
+          confirmCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Update Dashboard & Hotspot Map immediately
+        state.selectedHotspotId = complaintId;
+        updateDashboard();
+        renderHotspotMap();
+
+        // Reset form
+        form.reset();
+        state.uploadedPhotoData = null;
+        if (previewWrap && placeholder) {
+          previewWrap.classList.add('hidden');
+          placeholder.classList.remove('hidden');
+        }
+
+        showToast(`Complaint ${complaintId} submitted! +50 Eco Points earned.`);
+      });
+    }
+
+    if (copyIdBtn) {
+      copyIdBtn.addEventListener('click', () => {
+        const idText = document.getElementById('generated-complaint-id').textContent;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(idText).then(() => showToast(`Copied ${idText}`));
+        } else {
+          showToast(`ID: ${idText}`);
+        }
+      });
+    }
+
+    const resetBtn = document.getElementById('reset-demo-btn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        state.complaints = [...SEED_COMPLAINTS];
+        saveComplaints();
+        updateDashboard();
+        renderHotspotMap();
+        showToast('Demonstration complaints reset to initial baseline.');
+      });
+    }
+  }
+
+  // -----------------------------
+  // COLLECTION SCHEDULE TABLE
+  // -----------------------------
+  function initScheduleTable() {
+    const tbody = document.getElementById('schedule-tbody');
+    const searchInput = document.getElementById('schedule-search');
+    const typeFilter = document.getElementById('schedule-waste-filter');
+
+    function renderRows() {
+      if (!tbody) return;
+      const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      const typeVal = typeFilter ? typeFilter.value : 'all';
+
+      const filtered = COLLECTION_SCHEDULES.filter((row) => {
+        const matchesQuery =
+          !q ||
+          row.area.toLowerCase().includes(q) ||
+          row.vehicle.toLowerCase().includes(q) ||
+          row.days.toLowerCase().includes(q);
+        const matchesType = typeVal === 'all' || row.type === typeVal;
+        return matchesQuery && matchesType;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5">No matching Jabalpur areas found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(
+          (r) => `
+          <tr>
+            <td><strong>${escapeHtml(r.area)}</strong></td>
+            <td>${escapeHtml(r.days)}</td>
+            <td>${escapeHtml(r.time)}</td>
+            <td><span class="badge ${r.type.includes('E-Waste') ? 'badge-beige' : 'badge-green'}">${escapeHtml(r.type)}</span></td>
+            <td>${escapeHtml(r.vehicle)}</td>
+          </tr>`
+        )
+        .join('');
+    }
+
+    if (searchInput) searchInput.addEventListener('input', renderRows);
+    if (typeFilter) typeFilter.addEventListener('change', renderRows);
+    renderRows();
+  }
+
+  // -----------------------------
+  // RECYCLING REWARDS SYSTEM
+  // -----------------------------
+  function addEcoPoints(pts, reason) {
+    state.points += pts;
+    savePoints();
+    updateRewardsUI();
+    if (reason) {
+      showToast(`+${pts} Eco Points: ${reason}!`);
+    }
+  }
+
+  function updateRewardsUI() {
+    setText('user-eco-points', state.points);
+
+    const tiers = [
+      { threshold: 50, name: 'Green Rookie' },
+      { threshold: 120, name: 'Narmada Guardian' },
+      { threshold: 300, name: 'Zero-Waste Champion' },
+      { threshold: 500, name: 'Jabalpur Eco-Hero' }
+    ];
+
+    let currentTier = 'Eco Starter';
+    let nextTier = tiers[0];
+
+    for (let i = 0; i < tiers.length; i++) {
+      if (state.points >= tiers[i].threshold) {
+        currentTier = tiers[i].name;
+        nextTier = tiers[i + 1] || null;
+      }
+    }
+
+    setText('user-tier-badge', currentTier);
+
+    const fill = document.getElementById('rewards-progress-fill');
+    if (nextTier) {
+      const pct = Math.min(100, Math.round((state.points / nextTier.threshold) * 100));
+      setText('next-tier-label', `Next Badge: ${nextTier.name} (${nextTier.threshold} pts)`);
+      setText('next-tier-pct', `${pct}%`);
+      if (fill) fill.style.width = `${pct}%`;
+    } else {
+      setText('next-tier-label', 'Maximum Tier Reached: Jabalpur Eco-Hero!');
+      setText('next-tier-pct', '100%');
+      if (fill) fill.style.width = '100%';
+    }
+
+    document.querySelectorAll('.badge-tile').forEach((tile) => {
+      const req = Number(tile.getAttribute('data-threshold'));
+      tile.classList.toggle('unlocked', state.points >= req);
+    });
+  }
+
+  function initRewards() {
+    updateRewardsUI();
+    document.querySelectorAll('.eco-action-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pts = Number(btn.getAttribute('data-points')) || 20;
+        const action = btn.getAttribute('data-action') || 'Eco Action';
+        addEcoPoints(pts, action);
+      });
+    });
+  }
+
+  // -----------------------------
+  // GLOBAL SEARCH MODAL
+  // -----------------------------
+  function initGlobalSearch() {
+    const modal = document.getElementById('search-modal');
+    const openBtn = document.getElementById('open-search-btn');
+    const closeBtn = document.getElementById('close-search-btn');
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('global-search-input');
+    const resultsEl = document.getElementById('global-search-results');
+
+    function openModal() {
+      if (!modal) return;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      setTimeout(() => input && input.focus(), 60);
+      renderSearchResults('');
+    }
+
+    function closeModal() {
+      if (!modal) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    function buildSearchIndex() {
+      const items = [
+        { title: 'Wet / Biodegradable Waste (Green Bin)', keywords: 'wet organic peel food garden compost green', section: '#classification', type: 'Waste Guide' },
+        { title: 'Dry / Recyclable Waste (Blue Bin)', keywords: 'dry plastic bottle paper cardboard glass metal blue', section: '#classification', type: 'Waste Guide' },
+        { title: 'Domestic Hazardous Waste (Red Bin)', keywords: 'hazardous medicine syringe mask chemical paint red', section: '#classification', type: 'Waste Guide' },
+        { title: 'Electronic Waste / E-Waste (Special E-Bin)', keywords: 'ewaste battery charger laptop phone cable electronic', section: '#classification', type: 'Waste Guide' },
+        { title: 'Jabalpur Waste Dashboard (Demo Stats)', keywords: 'dashboard complaints chart analytics waste collected', section: '#dashboard', type: 'Dashboard' },
+        { title: 'Recycling Rewards & Eco-Badges', keywords: 'rewards points badges narmada guardian eco hero', section: '#rewards', type: 'Rewards' }
+      ];
+
+      COLLECTION_SCHEDULES.forEach((s) => {
+        items.push({
+          title: `${s.area} — ${s.time} (${s.type})`,
+          keywords: `${s.area} ${s.days} ${s.type} ${s.vehicle}`.toLowerCase(),
+          section: '#schedule',
+          type: 'Schedule'
+        });
+      });
+
+      getAllHotspots().forEach((h) => {
+        items.push({
+          title: `Hotspot: ${h.title} (${h.status.toUpperCase()})`,
+          keywords: `${h.area} ${h.title} ${h.wasteType} ${h.id}`.toLowerCase(),
+          section: '#map-section',
+          type: 'Hotspot Map',
+          hotspotId: h.id
+        });
+      });
+
+      return items;
+    }
+
+    function renderSearchResults(query) {
+      if (!resultsEl) return;
+      const q = query.trim().toLowerCase();
+      const index = buildSearchIndex();
+      const matches = q
+        ? index.filter((item) => item.title.toLowerCase().includes(q) || item.keywords.includes(q))
+        : index.slice(0, 6);
+
+      if (matches.length === 0) {
+        resultsEl.innerHTML = '<div class="search-modal-hint">No matching results found. Try "Vijay Nagar", "Battery", or "Russel Chowk".</div>';
+        return;
+      }
+
+      resultsEl.innerHTML = '';
+      matches.slice(0, 10).forEach((m) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'search-result-item';
+        btn.innerHTML = `
+          <span>${escapeHtml(m.title)}</span>
+          <span class="search-result-type">${escapeHtml(m.type)}</span>
+        `;
+        btn.addEventListener('click', () => {
+          closeModal();
+          if (m.hotspotId) {
+            state.selectedHotspotId = m.hotspotId;
+            state.selectedMapFilter = 'all';
+            renderHotspotMap();
+          }
+          const target = document.querySelector(m.section);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+        resultsEl.appendChild(btn);
+      });
+    }
+
+    if (openBtn) openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (backdrop) backdrop.addEventListener('click', closeModal);
+    if (input) {
+      input.addEventListener('input', () => renderSearchResults(input.value));
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  }
+
+  // -----------------------------
+  // CONTACT FORM
+  // -----------------------------
+  function initContactForm() {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const msg = document.getElementById('contact-message').value.trim();
+      if (!name || !email || !msg) {
+        showToast('Please fill out your name, email, and message.');
+        return;
+      }
+      form.reset();
+      showToast(`Thank you, ${name}! Your message has been received (Demo).`);
+    });
+  }
+
+  // -----------------------------
+  // HELPERS
+  // -----------------------------
+  function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // -----------------------------
+  // INITIALIZATION
+  // -----------------------------
+  document.addEventListener('DOMContentLoaded', () => {
+    loadState();
+    applyLanguage(state.lang);
+
+    const langBtn = document.getElementById('lang-toggle-btn');
+    if (langBtn) {
+      langBtn.addEventListener('click', () => {
+        applyLanguage(state.lang === 'en' ? 'hi' : 'en');
+        showToast(state.lang === 'hi' ? 'भाषा हिंदी में बदली गई' : 'Language switched to English');
+      });
+    }
+
+    initNavigation();
+    initWasteGuide();
+    initMapFilters();
+    initReportForm();
+    initScheduleTable();
+    initRewards();
+    initGlobalSearch();
+    initContactForm();
+
+    updateDashboard();
+    renderHotspotMap();
+
+    // Redraw canvas charts cleanly on window resize
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        drawWeeklyChart();
+        drawMixChart();
+      }, 150);
+    });
+  });
+})();
+
+4. README.md
+
+# PROJECT SWACHH – Waste Management & Sustainability (Jabalpur, MP)
+
+> **"A Cleaner Jabalpur, A Greener Tomorrow."**
+
+**Project Swachh** is a modern, interactive, frontend-only environmental technology web application built for **Jabalpur, Madhya Pradesh**. It is designed to be hosted directly on **GitHub Pages** using only **HTML, CSS, and Vanilla JavaScript**—with no backend, paid APIs, or external databases required.
+
+---
+
+## Key Features
+
+1. **Home & Landing Experience**: Clear introduction to the smart waste initiative in Jabalpur, quick impact metrics, and smooth navigation to the Dashboard and Citizen Reporting tools.
+2. **Interactive Analytics Dashboard**:
+   - Displays **Total Complaints**, **Resolved Complaints**, **Pending Complaints**, **Waste Collected**, and **Ward Recycling Progress**.
+   - Includes custom HiDPI HTML5 `<canvas>` charts (**Weekly Collected vs. Recycled Bar Chart** and **Waste Stream Doughnut Chart**).
+   - **Clearly labelled Demonstration Data** that updates dynamically whenever a citizen submits a new report or toggles ticket status in `localStorage`.
+3. **Waste Classification & Disposal Guide**:
+   - Explains **Wet Waste (Green Bin)**, **Dry Waste (Blue Bin)**, **Hazardous Waste (Red Bin)**, and **E-Waste (Special E-Bin)**.
+   - Includes live search and category filter pills (e.g., search `"battery"`, `"plastic"`, `"banana peel"`).
+4. **Simulated Jabalpur Garbage Hotspot Map**:
+   - Interactive vector map featuring Jabalpur zones (**Vijay Nagar, Civil Lines, Russel Chowk, Madan Mahal, Gorakhpur, Sadar Cantt, Adhartal, Ranjhi, Tilwara Ghat, Gwarighat**) and the **Narmada River**.
+   - Color-coded markers (**Red = Critical**, **Amber = Moderate**, **Green = Cleared**).
+   - Newly submitted citizen complaints automatically appear on the map!
+5. **Report Garbage Form (`localStorage`)**:
+   - Citizens can select a Jabalpur ward, enter a landmark, choose waste category/urgency, describe the issue, and upload an optional photograph (automatically compressed for `localStorage`).
+   - Generates a unique **Complaint ID** (`SWC-JBP-2026-XXXX`), updates Dashboard statistics, pins the report on the Hotspot Map, and awards **+50 Eco Points**.
+6. **Jabalpur Collection Schedule**:
+   - Searchable and filterable collection timetable for major Jabalpur wards and Sunday E-Waste pickups.
+7. **Recycling Rewards & Eco-Badges**:
+   - Interactive Eco Score wallet persisted in `localStorage`, quick eco-action logging buttons, unlockable badges (*Green Rookie, Narmada Guardian, Zero-Waste Champion, Jabalpur Eco-Hero*), and a simulated zone leaderboard.
+8. **English / Hindi (`EN / हिं`) Language Toggle**:
+   - Instant bilingual switching stored in `localStorage`.
+9. **Global Search Modal**:
+   - Searches across waste items, Jabalpur areas, collection schedules, and map hotspots.
+
+---
+
+## Project Structure
+
+```text
+project-swachh/
+├── index.html   # Complete semantic HTML structure for all 9 sections
+├── style.css    # Responsive Green, White & Beige environmental-tech theme
+├── script.js    # Charts, localStorage persistence, map, search & EN/HI toggle
+└── README.md    # Project overview & GitHub Pages deployment guide
+
+All asset paths use relative URLs (./style.css, ./script.js) so the site works
+smoothly on GitHub Pages subpaths (https://username.github.io/repo-name/).
+
+Deploying to GitHub Pages
+
+1.  Create a new public repository on GitHub (for example, project-swachh).
+2.  Upload index.html, style.css, script.js, and README.md to the root of the
+    repository (main branch).
+3.  In your GitHub repository, open Settings → Pages.
+4.  Under Build and deployment:
+      - Source: Select Deploy from a branch.
+      - Branch: Select main and folder / (root), then click Save.
+5.  Wait 1–2 minutes and refresh the Pages settings screen to get your live URL:
+    https://<your-username>.github.io/project-swachh/
+
+Demonstration Disclaimer
+
+All initial complaint counts, tonnage statistics, collection schedules, ward
+leaderboards, and hotspot pins are simulated demonstration figures created for
+presentation purposes. Citizen reports and Eco Points created during your
+session are saved locally in your browser using localStorage and can be reset
+anytime via the Reset Demo button on the Dashboard.
+
+
+---
+
+### How to Run & Verify Locally Before Pushing
+1. Put all four files (`index.html`, `style.css`, `script.js`, `README.md`) inside one folder named `project-swachh`.
+2. Double-click `index.html` to open it in any browser (Chrome, Edge, Safari, Firefox)—everything works offline too, with zero external chart/icon dependencies that could fail during a competition demo.
+3. Test:
+   - Submit a complaint under **Report Garbage** (optionally attach a photo) → verify the generated `SWC-JBP-2026-XXXX` ID, check that **Dashboard** counts & **Recent Citizen Reports** update, verify the new pin on the **Hotspot Map**, and confirm **Eco Points** increased by `+50`.
+   - Click **EN / हिं** in the top-right header to verify bilingual switching.
+   - Click the magnifying glass icon to test global search (e.g., search `battery` or `Vijay Nagar`).
